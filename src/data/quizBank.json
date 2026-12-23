@@ -1,0 +1,687 @@
+[
+  {
+    "id": "q01",
+    "nodeId": "ch1-ideal-gas-dalton",
+    "branch": "🔵 物化基础",
+    "isPastExam": true,
+    "accuracyRate": "90.5%",
+    "trapTag": "分压计算坑",
+    "question": "$300\\ \\text{K}$ 时，气体 A 压力为 $100\\ \\text{kPa}$、体积 $2.0\\ \\text{L}$，气体 B 压力为 $200\\ \\text{kPa}$、体积 $1.0\\ \\text{L}$。同温下将两者充入 $1.0\\ \\text{L}$ 真空容器中，混合气体的总压为？",
+    "options": ["$200\\ \\text{kPa}$", "$300\\ \\text{kPa}$", "$400\\ \\text{kPa}$", "$250\\ \\text{kPa}$"],
+    "answerIndex": 2,
+    "explanation": "恒温充入 $1.0\\ \\text{L}$ 容器后，$p_A = 100 \\times 2.0 / 1.0 = 200\\ \\text{kPa}$，$p_B = 200 \\times 1.0 / 1.0 = 200\\ \\text{kPa}$，由道尔顿分压定律得 $p_{\\text{总}} = p_A + p_B = 400\\ \\text{kPa}$。"
+  },
+  {
+    "id": "q02",
+    "nodeId": "ch1-vapor-pressure-crystals",
+    "branch": "🔵 物化基础",
+    "isPastExam": true,
+    "accuracyRate": "88.1%",
+    "trapTag": "晶体类型判别坑",
+    "question": "下列各组物质中，固态时的晶体类型完全相同的是？",
+    "options": [
+      "$\\text{I}_2,\\ \\text{SO}_2,\\ \\text{NO}_2$",
+      "$\\text{NaCl},\\ \\text{HCl},\\ \\text{KCl}$",
+      "金刚石、石墨、铅",
+      "$\\text{MgO},\\ \\text{H}_2\\text{O},\\ \\text{CuO}$"
+    ],
+    "answerIndex": 0,
+    "explanation": "$\\text{I}_2, \\text{SO}_2, \\text{NO}_2$ 均为共价分子构成的分子晶体；B 中 $\\text{HCl}$ 是分子晶体而 $\\text{NaCl/KCl}$ 是离子晶体；C 含原子、混合、金属三种晶体；D 中 $\\text{H}_2\\text{O}$ 是分子晶体。"
+  },
+  {
+    "id": "q03",
+    "nodeId": "ch2-equilibrium-constant-isotherm",
+    "branch": "🔵 物化基础",
+    "isPastExam": true,
+    "accuracyRate": "82.1%",
+    "trapTag": "单位换算坑",
+    "question": "已知 $298\\ \\text{K}$ 时 $\\Delta_f G_m^\\ominus(\\text{H}_2\\text{O}, l) = -237.2\\ \\text{kJ}\\cdot\\text{mol}^{-1}$，$\\Delta_f G_m^\\ominus(\\text{H}_2\\text{O}, g) = -228.5\\ \\text{kJ}\\cdot\\text{mol}^{-1}$，则此时水的饱和蒸气压约为？",
+    "options": ["$2.99\\ \\text{kPa}$", "$2.99\\ \\text{Pa}$", "$99.6\\ \\text{kPa}$", "$99.6\\ \\text{Pa}$"],
+    "answerIndex": 0,
+    "explanation": "蒸发相变 $\\text{H}_2\\text{O}(l) \\rightleftharpoons \\text{H}_2\\text{O}(g)$ 的 $\\Delta_r G_m^\\ominus = -228.5 - (-237.2) = 8.7\\ \\text{kJ}\\cdot\\text{mol}^{-1} = 8700\\ \\text{J}\\cdot\\text{mol}^{-1}$；由 $\\Delta_r G_m^\\ominus = -RT\\ln K^\\ominus$ 得 $K^\\ominus = p^*/p^\\ominus = 0.0299$，故 $p^* = 0.0299 \\times 100\\ \\text{kPa} = 2.99\\ \\text{kPa}$。"
+  },
+  {
+    "id": "q04",
+    "nodeId": "ch2-hess-formation-combustion",
+    "branch": "🔵 物化基础",
+    "isPastExam": true,
+    "accuracyRate": "72.6%",
+    "trapTag": "物态标准态坑",
+    "question": "在 $298\\ \\text{K}$、标准状态下，下列物质中标准摩尔生成焓 $\\Delta_f H_m^\\ominus$ 等于零的是？",
+    "options": ["$\\text{H}_2\\text{O}(l)$", "$\\text{N}_2(l)$", "$\\text{Br}_2(l)$", "$\\text{H}_2\\text{O}(g)$"],
+    "answerIndex": 2,
+    "explanation": "只有处于 $298\\ \\text{K}$ 最稳定聚集状态的单质其 $\\Delta_f H_m^\\ominus = 0$。室温下溴最稳定态为液态 $\\text{Br}_2(l)$，而氮气最稳定态为气态 $\\text{N}_2(g)$，液态 $\\text{N}_2(l)$ 不为零！"
+  },
+  {
+    "id": "q05",
+    "nodeId": "ch2-equilibrium-shift-vanthoff",
+    "branch": "🔵 物化基础",
+    "isPastExam": true,
+    "accuracyRate": "96.4%",
+    "trapTag": "多相平衡坑",
+    "question": "欲使可逆反应 $\\text{Fe}_3\\text{O}_4(s) + 4\\text{H}_2(g) \\rightleftharpoons 3\\text{Fe}(s) + 4\\text{H}_2\\text{O}(g)$ 的平衡向右移动，可以采取的措施是？",
+    "options": ["增加水蒸气含量", "增加氢气含量", "增加 $\\text{Fe}_3\\text{O}_4(s)$ 含量", "加入催化剂"],
+    "answerIndex": 1,
+    "explanation": "纯固体 $\\text{Fe}_3\\text{O}_4(s)$ 不写入反应商 $J$，催化剂同等加快正逆速率，二者均不使平衡移动；增加反应物 $\\text{H}_2(g)$ 使 $J < K^\\ominus$，平衡右移。"
+  },
+  {
+    "id": "q06",
+    "nodeId": "ch2-equilibrium-shift-vanthoff",
+    "branch": "🔵 物化基础",
+    "isPastExam": true,
+    "accuracyRate": "96.4%",
+    "trapTag": "平衡移动坑",
+    "question": "某可逆反应的标准平衡常数 $K^\\ominus$ 随温度升高而显著增大，这表明该反应？",
+    "options": ["正反应是放热反应", "正反应是吸热反应", "低温下反应速率更快", "高温下反应进行程度更小"],
+    "answerIndex": 1,
+    "explanation": "由范特霍夫方程 $\\ln(K_2^\\ominus/K_1^\\ominus) = \\frac{\\Delta_r H_m^\\ominus}{R}\\frac{T_2-T_1}{T_1 T_2}$，升温使 $K^\\ominus$ 增大说明 $\\Delta_r H_m^\\ominus > 0$，即正反应吸热。"
+  },
+  {
+    "id": "q07",
+    "nodeId": "ch3-rate-law-initial-rate",
+    "branch": "🔵 物化基础",
+    "isPastExam": true,
+    "accuracyRate": "91.7%",
+    "trapTag": "k单位通式坑",
+    "question": "某反应的速率方程为 $v = k[\\text{A}]^m[\\text{B}]^n$，实验测得速率常数 $k$ 的单位为 $\\text{L}^2\\cdot\\text{mol}^{-2}\\cdot\\text{s}^{-1}$，则该反应的总反应级数为？",
+    "options": ["0", "1", "2", "3"],
+    "answerIndex": 3,
+    "explanation": "由 $k$ 的单位通式 $(\\text{mol}\\cdot\\text{L}^{-1})^{1-n}\\cdot\\text{s}^{-1} = \\text{L}^2\\cdot\\text{mol}^{-2}\\cdot\\text{s}^{-1}$，得 $1 - n = -2 \\Rightarrow n = 3$。"
+  },
+  {
+    "id": "q08",
+    "nodeId": "ch3-arrhenius-activation-energy",
+    "branch": "🔵 物化基础",
+    "isPastExam": true,
+    "accuracyRate": "97.6%",
+    "trapTag": "活化能符号坑",
+    "question": "已知反应 $2\\text{N}_2\\text{O}_5 \\to 4\\text{NO}_2 + \\text{O}_2$ 的正反应活化能 $E_{a1} = 103.3\\ \\text{kJ}\\cdot\\text{mol}^{-1}$，逆反应活化能 $E_{a2} = 153.3\\ \\text{kJ}\\cdot\\text{mol}^{-1}$，则该反应的 $\\Delta_r H_m^\\ominus$ 为？",
+    "options": [
+      "$50.0\\ \\text{kJ}\\cdot\\text{mol}^{-1}$",
+      "$-50.0\\ \\text{kJ}\\cdot\\text{mol}^{-1}$",
+      "$256.6\\ \\text{kJ}\\cdot\\text{mol}^{-1}$",
+      "$-256.6\\ \\text{kJ}\\cdot\\text{mol}^{-1}$"
+    ],
+    "answerIndex": 1,
+    "explanation": "直接套用公式 $\\Delta_r H_m^\\ominus = E_{a1} - E_{a2} = 103.3 - 153.3 = -50.0\\ \\text{kJ}\\cdot\\text{mol}^{-1}$，注意是“正减逆”而非“逆减正”。"
+  },
+  {
+    "id": "q09",
+    "nodeId": "ch4-periodic-trends-anomalies",
+    "branch": "🟣 物质结构",
+    "isPastExam": true,
+    "accuracyRate": "91.7%",
+    "trapTag": "多级电离能突跃坑",
+    "question": "最外层电子构型为 $ns^1$ 的主族元素，其各级电离能的变化规律应为？",
+    "options": [
+      "$I_1 < I_2 \\ll I_3$",
+      "$I_1 > I_2 > I_3$",
+      "$I_1 \\ll I_2 < I_3$",
+      "$I_1 \\gg I_2 > I_3$"
+    ],
+    "answerIndex": 2,
+    "explanation": "$ns^1$ 失去第 1 个电子后形成稳定稀有气体内层构型，失去第 2 个电子需破坏内层，故 $I_2$ 发生剧烈突跃：$I_1 \\ll I_2 < I_3$。"
+  },
+  {
+    "id": "q10",
+    "nodeId": "ch4-quantum-numbers-orbitals",
+    "branch": "🟣 物质结构",
+    "isPastExam": true,
+    "accuracyRate": "65.5%",
+    "trapTag": "量子数限制坑",
+    "question": "下列各组量子数所描述的电子亚层中，最多能容纳电子数最多的是？",
+    "options": ["$n=2,\\ l=1$", "$n=3,\\ l=2$", "$n=3,\\ l=3$", "$n=4,\\ l=1$"],
+    "answerIndex": 1,
+    "explanation": "全场最大坑！角量子数必须满足 $0 \\le l \\le n-1$，因此 $n=3, l=3$（$3f$ 亚层）根本不存在！合法选项中 $n=3, l=2$（$3d$ 亚层）有 5 个轨道，最多容纳 $10$ 个电子。"
+  },
+  {
+    "id": "q11",
+    "nodeId": "ch4-quantum-numbers-orbitals",
+    "branch": "🟣 物质结构",
+    "isPastExam": false,
+    "trapTag": "单电子能级坑",
+    "question": "关于氢原子（单电子体系）的原子轨道能量顺序，下列说法正确的是？",
+    "options": [
+      "$E_{1s} < E_{2s} < E_{2p} < E_{3s}$",
+      "$E_{3d} < E_{4s}$ 且 $E_{3s} = E_{3p} = E_{3d}$",
+      "$E_{4s} < E_{3d}$ 且 $E_{2s} = E_{2p}$",
+      "$E_{3p} < E_{4s} < E_{3d}$"
+    ],
+    "answerIndex": 1,
+    "explanation": "氢原子轨道能量仅由主量子数 $n$ 决定，无能级分裂和能级交错，故 $E_{3s} = E_{3p} = E_{3d} < E_{4s}$。"
+  },
+  {
+    "id": "q12",
+    "nodeId": "ch4-periodic-trends-anomalies",
+    "branch": "🟣 物质结构",
+    "isPastExam": false,
+    "trapTag": "反常特例坑",
+    "question": "下列各组元素第一电离能 $I_1$ 大小顺序**错误**的是？",
+    "options": [
+      "$\\text{Be} > \\text{B}$",
+      "$\\text{N} > \\text{O}$",
+      "$\\text{Mg} > \\text{Al}$",
+      "$\\text{S} > \\text{P}$"
+    ],
+    "answerIndex": 3,
+    "explanation": "同周期第一电离能存在全满（$ns^2$）与半满（$np^3$）反常：$\\text{Be}>\\text{B},\\ \\text{Mg}>\\text{Al},\\ \\text{N}>\\text{O},\\ \\text{P}>\\text{S}$。$\\text{P}$ 的 $3p^3$ 半满比 $\\text{S}$ 的 $3p^4$ 更稳定，故应为 $\\text{P} > \\text{S}$。"
+  },
+  {
+    "id": "q13",
+    "nodeId": "ch4-periodic-trends-anomalies",
+    "branch": "🟣 物质结构",
+    "isPastExam": false,
+    "trapTag": "反常特例坑",
+    "question": "在 VIIA 族卤素元素中，电负性 $\\chi_P$ 最大和第一电子亲和能绝对值 $|\\text{EA}_1|$ 最大的元素分别是？",
+    "options": [
+      "$\\text{F}$ 和 $\\text{F}$",
+      "$\\text{F}$ 和 $\\text{Cl}$",
+      "$\\text{Cl}$ 和 $\\text{F}$",
+      "$\\text{Cl}$ 和 $\\text{Cl}$"
+    ],
+    "answerIndex": 1,
+    "explanation": "$\\text{F}$ 电负性最大（$4.0$），但因 $\\text{F}$ 原子半径过小、电子云排斥力极强，导致 $|\\text{EA}_1(\\text{F})| < |\\text{EA}_1(\\text{Cl})|$，亲和能绝对值最大的是 $\\text{Cl}$。"
+  },
+  {
+    "id": "q14",
+    "nodeId": "ch4-electron-config-rules",
+    "branch": "🟣 物质结构",
+    "isPastExam": false,
+    "trapTag": "离子失电子坑",
+    "question": "基态 $_{26}\\text{Fe}^{2+}$ 离子的核外电子排布式正确的是？",
+    "options": [
+      "$[\\text{Ar}]3d^5 4s^1$",
+      "$[\\text{Ar}]3d^4 4s^2$",
+      "$[\\text{Ar}]3d^6$",
+      "$[\\text{Ar}]3d^5$"
+    ],
+    "answerIndex": 2,
+    "explanation": "严禁直接按 24 个电子套用 $\\text{Cr}$ 的排布！必须先写中性原子 $\\text{Fe}: [\\text{Ar}]3d^6 4s^2$，再按 $n+0.4l$ 规则优先失去最外层 $4s^2$ 电子，得 $[\\text{Ar}]3d^6$。"
+  },
+  {
+    "id": "q15",
+    "nodeId": "ch4-periodic-trends-anomalies",
+    "branch": "🟣 物质结构",
+    "isPastExam": false,
+    "trapTag": "反常特例坑",
+    "question": "导致第五、六周期同副族过渡元素（如 $_{40}\\text{Zr}$ 与 $_{72}\\text{Hf}$）原子半径几乎相等、自然界常共生的根本原因是？",
+    "options": [
+      "惰性电子对效应",
+      "镧系收缩效应",
+      "洪特规则补充规则",
+      "对角线规则"
+    ],
+    "answerIndex": 1,
+    "explanation": "镧系元素新增电子填入外数第三层 $4f$ 轨道，屏蔽作用不完全导致半径缓慢收缩（镧系收缩），使 $\\text{Lu}$ 之后的第六周期过渡元素半径与第五周期同列几乎相同。"
+  },
+  {
+    "id": "q16",
+    "nodeId": "ch5-vsepr-geometry",
+    "branch": "🟣 物质结构",
+    "isPastExam": false,
+    "trapTag": "VSEPR孤对定位坑",
+    "question": "根据 VSEPR 理论，三碘阴离子 $\\text{I}_3^-$ 的中心原子价层电子对数与离子空间几何构型分别为？",
+    "options": [
+      "4 对，V 形",
+      "5 对，直线形",
+      "5 对，T 形",
+      "6 对，直线形"
+    ],
+    "answerIndex": 1,
+    "explanation": "$\\text{I}_3^-$ 中心 $\\text{I}$ 价电子对数 $m = \\frac{1}{2}(7 + 1\\times 2 + 1) = 5$（三角双锥），其中 $3$ 对孤对电子全部占在“腰”（赤道面）上，削去三个腰角后呈直线形。"
+  },
+  {
+    "id": "q17",
+    "nodeId": "ch5-vsepr-geometry",
+    "branch": "🟣 物质结构",
+    "isPastExam": false,
+    "trapTag": "VSEPR孤对定位坑",
+    "question": "根据 VSEPR 理论预测 $\\text{SF}_4$ 分子的空间几何构型为？",
+    "options": [
+      "正四面体形",
+      "平面正方形",
+      "变形四面体（跷跷板形）",
+      "三角双锥形"
+    ],
+    "answerIndex": 2,
+    "explanation": "$\\text{SF}_4$ 价层电子对数 $m = \\frac{1}{2}(6 + 4) = 5$（三角双锥），含 $1$ 对孤对电子占据赤道面（腰上），削去一个腰角得变形四面体。"
+  },
+  {
+    "id": "q18",
+    "nodeId": "ch5-hybridization-polarity",
+    "branch": "🟣 物质结构",
+    "isPastExam": false,
+    "trapTag": "构型与极性坑",
+    "question": "关于 $\\text{XeF}_4$ 分子的空间构型与分子极性，下列判断正确的是？",
+    "options": [
+      "正四面体形，非极性分子",
+      "平面正方形，非极性分子",
+      "平面正方形，极性分子",
+      "四方锥形，极性分子"
+    ],
+    "answerIndex": 1,
+    "explanation": "$\\text{XeF}_4$ 价电子对数 $m = \\frac{1}{2}(8 + 4) = 6$（正八面体），$2$ 对孤对电子处于上下对位，分子为高度对称的平面正方形，键矩矢量和 $\\mu = 0$，属非极性分子！"
+  },
+  {
+    "id": "q19",
+    "nodeId": "ch5-mo-theory-bond-order",
+    "branch": "🟣 物质结构",
+    "isPastExam": false,
+    "trapTag": "MO能级与磁性坑",
+    "question": "用分子轨道理论比较 $\\text{O}_2^{2-},\\ \\text{O}_2^-,\\ \\text{O}_2,\\ \\text{O}_2^+$ 的键级与稳定性，下列排序正确的是？",
+    "options": [
+      "$\\text{O}_2^{2-} > \\text{O}_2^- > \\text{O}_2 > \\text{O}_2^+$",
+      "$\\text{O}_2^+ > \\text{O}_2 > \\text{O}_2^- > \\text{O}_2^{2-}$",
+      "$\\text{O}_2 > \\text{O}_2^+ > \\text{O}_2^- > \\text{O}_2^{2-}$",
+      "$\\text{O}_2^+ = \\text{O}_2^- > \\text{O}_2 > \\text{O}_2^{2-}$"
+    ],
+    "answerIndex": 1,
+    "explanation": "从 $\\text{O}_2^{2-}$ 到 $\\text{O}_2^+$ 依次移去反键 $\\pi_{2p}^*$ 电子，键级从 $1 \\to 1.5 \\to 2 \\to 2.5$ 递增，键能增大、键长缩短、稳定性增强。"
+  },
+  {
+    "id": "q20",
+    "nodeId": "ch5-intermolecular-hydrogen-polarization",
+    "branch": "🟣 物质结构",
+    "isPastExam": false,
+    "trapTag": "熔点排序坑",
+    "question": "下列化合物按熔点由高到低排序，完全正确的是？",
+    "options": [
+      "$\\text{CuCl}_2 > \\text{SiO}_2 > \\text{NH}_3 > \\text{PH}_3$",
+      "$\\text{SiO}_2 > \\text{CuCl}_2 > \\text{NH}_3 > \\text{PH}_3$",
+      "$\\text{SiO}_2 > \\text{CuCl}_2 > \\text{PH}_3 > \\text{NH}_3$",
+      "$\\text{CuCl}_2 > \\text{SiO}_2 > \\text{PH}_3 > \\text{NH}_3$"
+    ],
+    "answerIndex": 1,
+    "explanation": "先比晶体类型：原子晶体 $\\text{SiO}_2 >$ 离子晶体 $\\text{CuCl}_2 >$ 分子晶体；分子晶体中 $\\text{NH}_3$ 因存在分子间氢键，熔点反常高于 $\\text{PH}_3$。"
+  },
+  {
+    "id": "q21",
+    "nodeId": "ch6-bronsted-conjugate",
+    "branch": "🟠 三大平衡大头",
+    "isPastExam": false,
+    "trapTag": "二元共轭角标坑",
+    "question": "已知 $25^\\circ\\text{C}$ 时 $\\text{H}_2\\text{S}$ 的 $K_{a1}^\\ominus = 1.07\\times 10^{-7}$、$K_{a2}^\\ominus = 1.26\\times 10^{-13}$，则 $\\text{S}^{2-}$ 的一级碱解离常数 $K_{b1}^\\ominus(\\text{S}^{2-})$ 等于？",
+    "options": [
+      "$K_w^\\ominus / K_{a1}^\\ominus$",
+      "$K_w^\\ominus / K_{a2}^\\ominus$",
+      "$K_w^\\ominus / (K_{a1}^\\ominus K_{a2}^\\ominus)$",
+      "$K_{a1}^\\ominus / K_{a2}^\\ominus$"
+    ],
+    "answerIndex": 1,
+    "explanation": "$\\text{S}^{2-} + \\text{H}_2\\text{O} \\rightleftharpoons \\text{HS}^- + \\text{OH}^-$ 中 $\\text{S}^{2-}$ 的共轭酸是 $\\text{HS}^-$（对应 $K_{a2}^\\ominus$），故 $K_{b1}^\\ominus(\\text{S}^{2-}) \\cdot K_{a2}^\\ominus(\\text{H}_2\\text{S}) = K_w^\\ominus$，切勿交叉配错！"
+  },
+  {
+    "id": "q22",
+    "nodeId": "ch6-weak-acid-base-calc",
+    "branch": "🟠 三大平衡大头",
+    "isPastExam": false,
+    "trapTag": "弱酸近似判据坑",
+    "question": "计算 $1.0\\times 10^{-5}\\ \\text{mol}\\cdot\\text{L}^{-1}$ $\\text{HAc}$ 溶液（$K_a^\\ominus = 1.75\\times 10^{-5}$）的 $[\\text{H}_3\\text{O}^+]$ 时，下列处理正确的是？",
+    "options": [
+      "可直接用最简式 $[\\text{H}_3\\text{O}^+] = \\sqrt{cK_a^\\ominus}$",
+      "因 $c/K_a^\\ominus < 500$，不能忽略 $c - x$ 中的 $x$，必须解一元二次方程",
+      "因稀释使 $K_a^\\ominus$ 显著增大，需重新查表",
+      "水的解离远大于 $\\text{HAc}$，溶液 $\\text{pH} = 7.0$"
+    ],
+    "answerIndex": 1,
+    "explanation": "$cK_a^\\ominus = 1.75\\times 10^{-10} > 20K_w^\\ominus$（可忽略水），但 $c/K_a^\\ominus \\approx 0.57 < 500$，解离度高达 $71\\%$，严禁套用最简式，必须解一元二次方程。"
+  },
+  {
+    "id": "q23",
+    "nodeId": "ch6-weak-acid-base-calc",
+    "branch": "🟠 三大平衡大头",
+    "isPastExam": false,
+    "trapTag": "多元弱酸浓度坑",
+    "question": "在 $0.10\\ \\text{mol}\\cdot\\text{L}^{-1}$ 纯 $\\text{H}_2\\text{S}$ 水溶液中（$K_{a1}^\\ominus = 1.07\\times 10^{-7},\\ K_{a2}^\\ominus = 1.26\\times 10^{-13}$），下列关系正确的是？",
+    "options": [
+      "$[\\text{H}_3\\text{O}^+] = 2[\\text{S}^{2-}]$",
+      "$[\\text{S}^{2-}] \\approx K_{a2}^\\ominus = 1.26\\times 10^{-13}\\ \\text{mol}\\cdot\\text{L}^{-1}$",
+      "$[\\text{H}_3\\text{O}^+] = \\sqrt{0.10 \\times K_{a1}^\\ominus K_{a2}^\\ominus}$",
+      "$[\\text{HS}^-] \\approx [\\text{S}^{2-}]$"
+    ],
+    "answerIndex": 1,
+    "explanation": "多元弱酸分步解离，$K_{a1} \\gg K_{a2}$，故 $[\\text{H}_3\\text{O}^+] \\approx [\\text{HS}^-]$，代入二级解离常数表达式约去后直接得 $[\\text{S}^{2-}] \\approx K_{a2}^\\ominus$。"
+  },
+  {
+    "id": "q24",
+    "nodeId": "ch6-buffer-neutralization",
+    "branch": "🟠 三大平衡大头",
+    "isPastExam": false,
+    "trapTag": "中和三段论坑",
+    "question": "将 $20.0\\ \\text{mL}\\ 0.10\\ \\text{mol}\\cdot\\text{L}^{-1}\\ \\text{HAc}$ 与 $20.0\\ \\text{mL}\\ 0.10\\ \\text{mol}\\cdot\\text{L}^{-1}\\ \\text{NaOH}$ 混合，计算所得溶液 $\\text{pH}$ 的正确思路是？",
+    "options": [
+      "恰好完全中和，溶液呈中性 $\\text{pH} = 7.00$",
+      "按 $\\text{HAc} \\sim \\text{Ac}^-$ 缓冲溶液计算",
+      "按 $0.050\\ \\text{mol}\\cdot\\text{L}^{-1}$ 一元弱碱 $\\text{Ac}^-$ 解离计算",
+      "按 $0.10\\ \\text{mol}\\cdot\\text{L}^{-1}$ 一元弱碱 $\\text{Ac}^-$ 解离计算"
+    ],
+    "answerIndex": 2,
+    "explanation": "等物质的量弱酸+强碱恰好中和生成纯 $\\text{NaAc}$，属一元弱碱溶液，且等体积混合后浓度减半为 $0.050\\ \\text{mol}\\cdot\\text{L}^{-1}$！"
+  },
+  {
+    "id": "q25",
+    "nodeId": "ch6-buffer-neutralization",
+    "branch": "🟠 三大平衡大头",
+    "isPastExam": false,
+    "trapTag": "缓冲配制系数坑",
+    "question": "在 $100\\ \\text{mL}\\ 0.10\\ \\text{mol}\\cdot\\text{L}^{-1}$ 氨水中加入 $0.010\\ \\text{mol}\\ (\\text{NH}_4)_2\\text{SO}_4$ 固体（忽略体积变化），则缓冲对中 $c(\\text{NH}_4^+) / c(\\text{NH}_3)$ 等于？",
+    "options": ["$0.5$", "$1.0$", "$2.0$", "$0.1$"],
+    "answerIndex": 2,
+    "explanation": "$1\\ \\text{mol}\\ (\\text{NH}_4)_2\\text{SO}_4$ 提供 $2\\ \\text{mol}\\ \\text{NH}_4^+$，故 $c(\\text{NH}_4^+) = 0.020 / 0.100 = 0.20\\ \\text{mol}\\cdot\\text{L}^{-1}$，比值 $0.20 / 0.10 = 2.0$。"
+  },
+  {
+    "id": "q26",
+    "nodeId": "ch6-ksp-precipitation",
+    "branch": "🟠 三大平衡大头",
+    "isPastExam": false,
+    "trapTag": "溶度积同离子坑",
+    "question": "已知 $25^\\circ\\text{C}$ 时 $K_{sp}^\\ominus(\\text{Ag}_2\\text{CrO}_4) = 1.12\\times 10^{-12}$，求 $\\text{Ag}_2\\text{CrO}_4$ 在 $0.10\\ \\text{mol}\\cdot\\text{L}^{-1}\\ \\text{K}_2\\text{CrO}_4$ 溶液中的溶解度 $s$，应列出的平衡方程为？",
+    "options": [
+      "$4s^3 = 1.12\\times 10^{-12}$",
+      "$(2s)^2 \\cdot (0.10 + s) = 1.12\\times 10^{-12}$",
+      "$s^2 \\cdot 0.10 = 1.12\\times 10^{-12}$",
+      "$(0.10 + 2s)^2 \\cdot s = 1.12\\times 10^{-12}$"
+    ],
+    "answerIndex": 1,
+    "explanation": "存在同离子 $\\text{CrO}_4^{2-}$ 时严禁套用纯水公式 $K_{sp}=4s^3$！平衡时 $[\\text{Ag}^+] = 2s$，$[\\text{CrO}_4^{2-}] = 0.10 + s \\approx 0.10$，代入 $K_{sp}^\\ominus = [\\text{Ag}^+]^2[\\text{CrO}_4^{2-}]$。"
+  },
+  {
+    "id": "q27",
+    "nodeId": "ch6-ksp-precipitation",
+    "branch": "🟠 三大平衡大头",
+    "isPastExam": false,
+    "trapTag": "沉淀溶解初始浓度坑",
+    "question": "欲用 $1.0\\ \\text{L}$ 稀盐酸恰好完全溶解 $0.10\\ \\text{mol}\\ \\text{ZnS}$（$\\text{ZnS} + 2\\text{H}^+ \\rightleftharpoons \\text{Zn}^{2+} + \\text{H}_2\\text{S}$），已算得溶解平衡时 $[\\text{H}^+]_{\\text{平}} = 0.73\\ \\text{mol}\\cdot\\text{L}^{-1}$，则所需盐酸的初始浓度至少为？",
+    "options": [
+      "$0.73\\ \\text{mol}\\cdot\\text{L}^{-1}$",
+      "$0.83\\ \\text{mol}\\cdot\\text{L}^{-1}$",
+      "$0.93\\ \\text{mol}\\cdot\\text{L}^{-1}$",
+      "$1.46\\ \\text{mol}\\cdot\\text{L}^{-1}$"
+    ],
+    "answerIndex": 2,
+    "explanation": "高频丢分点！$[\\text{H}^+]_{\\text{初始}} = [\\text{H}^+]_{\\text{溶解消耗}} + [\\text{H}^+]_{\\text{维持平衡}} = 2 \\times 0.10 + 0.73 = 0.93\\ \\text{mol}\\cdot\\text{L}^{-1}$。"
+  },
+  {
+    "id": "q28",
+    "nodeId": "ch6-ksp-precipitation",
+    "branch": "🟠 三大平衡大头",
+    "isPastExam": false,
+    "trapTag": "沉淀转化方向坑",
+    "question": "用 $\\text{Na}_2\\text{CO}_3$ 溶液将锅炉水垢 $\\text{CaSO}_4(s)$ 转化为疏松易溶酸的 $\\text{CaCO}_3(s)$，该转化反应 $\\text{CaSO}_4(s) + \\text{CO}_3^{2-} \\rightleftharpoons \\text{CaCO}_3(s) + \\text{SO}_4^{2-}$ 的标准平衡常数 $K^\\ominus$ 等于？",
+    "options": [
+      "$K_{sp}^\\ominus(\\text{CaCO}_3) / K_{sp}^\\ominus(\\text{CaSO}_4)$",
+      "$K_{sp}^\\ominus(\\text{CaSO}_4) / K_{sp}^\\ominus(\\text{CaCO}_3)$",
+      "$K_{sp}^\\ominus(\\text{CaSO}_4) \\cdot K_{sp}^\\ominus(\\text{CaCO}_3)$",
+      "$\\sqrt{K_{sp}^\\ominus(\\text{CaSO}_4) / K_{sp}^\\ominus(\\text{CaCO}_3)}$"
+    ],
+    "answerIndex": 1,
+    "explanation": "口诀：沉淀转化是“旧除新”——$K^\\ominus = K_{sp,\\text{旧}}^\\ominus / K_{sp,\\text{新}}^\\ominus = K_{sp}^\\ominus(\\text{CaSO}_4) / K_{sp}^\\ominus(\\text{CaCO}_3)$。"
+  },
+  {
+    "id": "q29",
+    "nodeId": "ch7-redox-galvanic-cell",
+    "branch": "🟠 三大平衡大头",
+    "isPastExam": false,
+    "trapTag": "弱电解质电池式坑",
+    "question": "原电池 `-) Zn | Zn2+ || Ac-, HAc | H2 | Pt (+` 工作时，其总电池反应方程式书写规范的是？",
+    "options": [
+      "$\\text{Zn} + 2\\text{H}^+ = \\text{Zn}^{2+} + \\text{H}_2\\uparrow$",
+      "$\\text{Zn} + 2\\text{HAc} = \\text{Zn}^{2+} + \\text{H}_2\\uparrow + 2\\text{Ac}^-$",
+      "$\\text{Zn} + \\text{HAc} = \\text{Zn}^{2+} + \\frac{1}{2}\\text{H}_2\\uparrow + \\text{Ac}^-$",
+      "$\\text{Zn}^{2+} + \\text{H}_2 + 2\\text{Ac}^- = \\text{Zn} + 2\\text{HAc}$"
+    ],
+    "answerIndex": 1,
+    "explanation": "$\\text{HAc}$ 是弱电解质，在电极反应和电池总反应中不可拆成 $\\text{H}^+$，正极反应为 $2\\text{HAc} + 2e^- \\to \\text{H}_2 + 2\\text{Ac}^-$。"
+  },
+  {
+    "id": "q30",
+    "nodeId": "ch7-redox-galvanic-cell",
+    "branch": "🟠 三大平衡大头",
+    "isPastExam": false,
+    "trapTag": "电池符号规范坑",
+    "question": "根据反应 $\\text{MnO}_4^- + 5\\text{Fe}^{2+} + 8\\text{H}^+ = \\text{Mn}^{2+} + 5\\text{Fe}^{3+} + 4\\text{H}_2\\text{O}$ 设计的原电池，下列电池符号完全正确的是（略去浓度）？",
+    "options": [
+      "`-) Fe | Fe2+, Fe3+ || MnO4-, Mn2+, H+ | Pt (+`",
+      "`-) Pt | Fe2+, Fe3+ || MnO4-, Mn2+ | Pt (+`",
+      "`-) Pt | Fe2+, Fe3+ || MnO4-, Mn2+, H+ | Pt (+`",
+      "`-) Pt | MnO4-, Mn2+, H+ || Fe3+, Fe2+ | Pt (+`"
+    ],
+    "answerIndex": 2,
+    "explanation": "$\\text{Fe}^{2+} \\to \\text{Fe}^{3+}$ 发生氧化作负极，全为离子态须用惰性电极 `Pt`（不能用 `Fe`）；正极反应含介质 $\\text{H}^+$ 不可遗漏！"
+  },
+  {
+    "id": "q31",
+    "nodeId": "ch7-nernst-insoluble-electrode",
+    "branch": "🟠 三大平衡大头",
+    "isPastExam": false,
+    "trapTag": "能斯特酸度次幂坑",
+    "question": "对电极反应 $\\text{MnO}_4^- + 8\\text{H}^+ + 5e^- \\to \\text{Mn}^{2+} + 4\\text{H}_2\\text{O}$，当 $[\\text{MnO}_4^-] = [\\text{Mn}^{2+}] = 1.0\\ \\text{mol}\\cdot\\text{L}^{-1}$、溶液 $\\text{pH}$ 升高 $1$ 个单位（$25^\\circ\\text{C}$）时，其电极电势 $E$ 将？",
+    "options": [
+      "升高 $0.0592\\ \\text{V}$",
+      "降低 $0.0592\\ \\text{V}$",
+      "降低 $\\frac{8}{5} \\times 0.0592 \\approx 0.095\\ \\text{V}$",
+      "保持不变"
+    ],
+    "answerIndex": 2,
+    "explanation": "由能斯特方程 $E = E^\\ominus + \\frac{0.0592}{5}\\lg\\frac{[\\text{MnO}_4^-][\\text{H}^+]^8}{[\\text{Mn}^{2+}]}$， $\\text{pH}$ 每升高 $1$（$[\\text{H}^+]$ 降为 $1/10$），$E$ 降低 $\\frac{8}{5}\\times 0.0592\\ \\text{V}$。"
+  },
+  {
+    "id": "q32",
+    "nodeId": "ch7-nernst-insoluble-electrode",
+    "branch": "🟠 三大平衡大头",
+    "isPastExam": false,
+    "trapTag": "难溶盐等效电位坑",
+    "question": "原电池 `Pb | Pb2+(1M) || Cu2+(1M) | Cu`（$E^\\ominus(\\text{Pb}^{2+}/\\text{Pb})=-0.126\\ \\text{V},\\ E^\\ominus(\\text{Cu}^{2+}/\\text{Cu})=0.342\\ \\text{V}$）中，向右侧半电池加 $\\text{Na}_2\\text{S}$ 使 $[\\text{S}^{2-}]=1\\ \\text{mol}\\cdot\\text{L}^{-1}$ 后（算得 $E^\\ominus(\\text{CuS/Cu})=-0.700\\ \\text{V}$），新电池的正负极与电池符号为？",
+    "options": [
+      "Cu 仍为正极，Pb 为负极",
+      "Pb 变为正极，Cu 变为负极：`-) Cu | CuS | S2-(1M) || Pb2+(1M) | Pb (+`",
+      "Pb 变为正极，Cu 变为负极：`-) Cu | Cu2+ || Pb2+ | Pb (+`",
+      "电动势降为 $0\\ \\text{V}$"
+    ],
+    "answerIndex": 1,
+    "explanation": "氧化型 $\\text{Cu}^{2+}$ 生成极难溶的 $\\text{CuS}$ 沉淀，使电极电势由 $+0.342\\ \\text{V}$ 骤降至 $-0.700\\ \\text{V}$（低于 $\\text{Pb}^{2+}/\\text{Pb}$），发生正负极反转，且电池符号必须写出 `Cu | CuS | S2-`。"
+  },
+  {
+    "id": "q33",
+    "nodeId": "ch8-coordination-basics-naming",
+    "branch": "🟠 三大平衡大头",
+    "isPastExam": false,
+    "trapTag": "多齿配位数与命名坑",
+    "question": "关于配合物 $[\\text{Co(en)}_3]\\text{Cl}_3$ 与 $\\text{K}[\\text{PtCl}_3(\\text{NH}_3)]$，下列说法正确的是？",
+    "options": [
+      "$[\\text{Co(en)}_3]\\text{Cl}_3$ 中 $\\text{Co}^{3+}$ 的配位数为 $3$",
+      "$[\\text{Co(en)}_3]\\text{Cl}_3$ 中 $\\text{Co}^{3+}$ 的配位数为 $6$",
+      "$\\text{K}[\\text{PtCl}_3(\\text{NH}_3)]$ 命名为“氨·三氯合铂(II)酸钾”",
+      "$\\text{K}[\\text{PtCl}_3(\\text{NH}_3)]$ 中 $\\text{Pt}$ 氧化值为 $+4$"
+    ],
+    "answerIndex": 1,
+    "explanation": "乙二胺 $\\text{en}$ 为二齿配体，配位数 $= 3 \\times 2 = 6$；$\\text{K}[\\text{PtCl}_3(\\text{NH}_3)]$ 先阴离子后中性分子，应命名为“三氯·氨合铂(II)酸钾”，$\\text{Pt}$ 氧化值为 $+2$。"
+  },
+  {
+    "id": "q34",
+    "nodeId": "ch8-coordination-vb-hybrid",
+    "branch": "🟠 三大平衡大头",
+    "isPastExam": false,
+    "trapTag": "磁矩判内外轨坑",
+    "question": "实验测得 $[\\text{FeF}_6]^{3-}$ 的磁矩 $\\mu = 5.88\\ \\text{BM}$，据此可推断该配离子的中心离子杂化方式、轨道类型与构型为？",
+    "options": [
+      "$d^2sp^3$，内轨型，正八面体",
+      "$sp^3d^2$，外轨型，正八面体",
+      "$dsp^2$，内轨型，平面正方形",
+      "$sp^3$，外轨型，正四面体"
+    ],
+    "answerIndex": 1,
+    "explanation": "由 $\\mu = \\sqrt{n(n+2)} \\approx 5.88$ 解得未成对电子数 $n = 5$，$\\text{Fe}^{3+}(3d^5)$ 的 $3d$ 电子未重排，只能采用外层 $sp^3d^2$ 杂化，属外轨型正八面体配合物。"
+  },
+  {
+    "id": "q35",
+    "nodeId": "ch8-coordination-equilibria",
+    "branch": "🟠 三大平衡大头",
+    "isPastExam": false,
+    "trapTag": "配位溶解平衡坑",
+    "question": "用氨水溶解 $\\text{AgCl}$ 沉淀的反应为 $\\text{AgCl}(s) + 2\\text{NH}_3 \\rightleftharpoons [\\text{Ag(NH}_3)_2]^+ + \\text{Cl}^-$，该反应的平衡常数 $K^\\ominus$ 表达式为？",
+    "options": [
+      "$K_{sp}^\\ominus(\\text{AgCl}) / K_{\\text{稳}}^\\ominus([\\text{Ag(NH}_3)_2]^+)$",
+      "$K_{sp}^\\ominus(\\text{AgCl}) \\cdot K_{\\text{稳}}^\\ominus([\\text{Ag(NH}_3)_2]^+)$",
+      "$K_{\\text{稳}}^\\ominus([\\text{Ag(NH}_3)_2]^+) / K_{sp}^\\ominus(\\text{AgCl})$",
+      "$K_{sp}^\\ominus(\\text{AgCl}) \\cdot K_{\\text{不稳}}^\\ominus([\\text{Ag(NH}_3)_2]^+)$"
+    ],
+    "answerIndex": 1,
+    "explanation": "沉淀溶解反应（$K_{sp}^\\ominus$）与配离子生成反应（$K_{\\text{稳}}^\\ominus$）相加即得总溶解反应，由多重平衡规则得 $K^\\ominus = K_{sp}^\\ominus \\cdot K_{\\text{稳}}^\\ominus$。"
+  },
+  {
+    "id": "q36",
+    "nodeId": "ch9-s-block-salts-diagonal",
+    "branch": "🟢 元素化学精简版",
+    "isPastExam": false,
+    "trapTag": "热稳定性与对角线坑",
+    "question": "下列关于 s 区金属碳酸盐热稳定性的比较，正确的是？",
+    "options": [
+      "$\\text{MgCO}_3 > \\text{CaCO}_3 > \\text{SrCO}_3 > \\text{BaCO}_3$",
+      "$\\text{BaCO}_3 > \\text{SrCO}_3 > \\text{CaCO}_3 > \\text{MgCO}_3$",
+      "$\\text{Li}_2\\text{CO}_3$ 与 $\\text{Na}_2\\text{CO}_3$ 一样高温熔化不分解",
+      "$\\text{Na}_2\\text{CO}_3$ 比 $\\text{CaCO}_3$ 更容易受热分解"
+    ],
+    "answerIndex": 1,
+    "explanation": "碱土金属阳离子半径越大、极化力越弱，碳酸盐越难分解，故热稳定性 $\\text{MgCO}_3 < \\text{CaCO}_3 < \\text{SrCO}_3 < \\text{BaCO}_3$；因对角线规则，$\\text{Li}_2\\text{CO}_3$ 类似 $\\text{MgCO}_3$ 受热分解。"
+  },
+  {
+    "id": "q37",
+    "nodeId": "ch9-alkali-alkaline-oxides-roh",
+    "branch": "🟢 元素化学精简版",
+    "isPastExam": false,
+    "trapTag": "R-OH两性特例坑",
+    "question": "根据 R-OH 规则及 s 区元素性质，下列氢氧化物中显**两性**的是？",
+    "options": ["$\\text{LiOH}$", "$\\text{Be(OH)}_2$", "$\\text{Mg(OH)}_2$", "$\\text{Ba(OH)}_2$"],
+    "answerIndex": 1,
+    "explanation": "$\\text{Be}^{2+}$ 电荷 $+2$、半径极小（$31\\ \\text{pm}$），$\\sqrt{\\phi} = 0.25 \\in [0.22, 0.32]$，故 $\\text{Be(OH)}_2$ 显两性（可溶于强碱成 $[\\text{Be(OH)}_4]^{2-}$）；$\\text{LiOH}, \\text{Mg(OH)}_2$ 为中强碱。"
+  },
+  {
+    "id": "q38",
+    "nodeId": "ch10-chromium-chemistry",
+    "branch": "🟢 元素化学精简版",
+    "isPastExam": false,
+    "trapTag": "铬酸盐沉淀与酸化坑",
+    "question": "关于 $\\text{Cr(III)}$ 与 $\\text{Cr(VI)}$ 化合物的转化，下列叙述**错误**的是？",
+    "options": [
+      "$\\text{Cr(OH)}_3$ 显两性，溶于过量强碱得亮绿色 $[\\text{Cr(OH)}_4]^-$",
+      "向橙红色 $\\text{K}_2\\text{Cr}_2\\text{O}_7$ 溶液中加 $\\text{BaCl}_2$，生成柠檬黄色 $\\text{BaCrO}_4$ 沉淀",
+      "酸化 $\\text{K}_2\\text{CrO}_4$ 溶液使之转化为 $\\text{Cr}_2\\text{O}_7^{2-}$ 时，可选用浓盐酸",
+      "碱性介质中用 $\\text{H}_2\\text{O}_2$ 氧化 $\\text{CrO}_2^-$ 为黄色 $\\text{CrO}_4^{2-}$ 可检验 $\\text{Cr(III)}$"
+    ],
+    "answerIndex": 2,
+    "explanation": "酸化 $\\text{CrO}_4^{2-}$ 必须用稀 $\\text{H}_2\\text{SO}_4$，**绝不能用浓盐酸**，因为酸性中 $\\text{Cr}_2\\text{O}_7^{2-}$ 会将 $\\text{Cl}^-$ 氧化生成 $\\text{Cl}_2$！"
+  },
+  {
+    "id": "q39",
+    "nodeId": "ch10-manganese-chemistry",
+    "branch": "🟢 元素化学精简版",
+    "isPastExam": false,
+    "trapTag": "锰介质产物坑",
+    "question": "紫红色 $\\text{MnO}_4^-$ 与 $\\text{SO}_3^{2-}$ 分别在**酸性、中性、强碱性**介质中反应，锰的对应还原产物及颜色依次是？",
+    "options": [
+      "$\\text{Mn}^{2+}$（近无色/肉色）、$\\text{MnO}_2$（棕黑沉淀）、$\\text{MnO}_4^{2-}$（暗绿溶液）",
+      "$\\text{MnO}_2$（棕黑）、$\\text{Mn}^{2+}$（肉色）、$\\text{MnO}_4^{2-}$（暗绿）",
+      "$\\text{Mn}^{2+}$（肉色）、$\\text{MnO}_4^{2-}$（暗绿）、$\\text{MnO}_2$（棕黑）",
+      "三种介质中均还原为 $\\text{Mn}^{2+}$"
+    ],
+    "answerIndex": 0,
+    "explanation": "口诀记忆 $\\text{MnO}_4^-$ 还原产物：“酸无（$\\text{Mn}^{2+}$ 得 5e）、中褐（$\\text{MnO}_2\\downarrow$ 得 3e）、碱绿（$\\text{MnO}_4^{2-}$ 得 1e）”。"
+  },
+  {
+    "id": "q40",
+    "nodeId": "ch10-fe-co-ni-complexes",
+    "branch": "🟢 元素化学精简版",
+    "isPastExam": false,
+    "trapTag": "铁钴镍特征鉴定坑",
+    "question": "下列用于检验 $\\text{Fe}^{2+},\\ \\text{Fe}^{3+},\\ \\text{Co}^{2+}$ 的特征试剂与现象匹配**错误**的是？",
+    "options": [
+      "$\\text{Fe}^{3+} + \\text{KSCN} \\to$ 血红色 $[\\text{Fe(NCS)}_n]^{3-n}$",
+      "$\\text{Fe}^{3+} + \\text{K}_4[\\text{Fe(CN)}_6]$（黄血盐）$\\to$ 普鲁士蓝沉淀",
+      "$\\text{Fe}^{2+} + \\text{K}_3[\\text{Fe(CN)}_6]$（赤血盐）$\\to$ 滕氏蓝沉淀",
+      "$\\text{Fe}^{3+} +$ 过量氨水 $\\to$ 血红色 $[\\text{Fe(NH}_3)_6]^{3+}$ 溶液"
+    ],
+    "answerIndex": 3,
+    "explanation": "$\\text{Fe}^{3+}$ 极易水解，水溶液中加氨水只生成棕红色 $\\text{Fe(OH)}_3$ 沉淀而非氨配合物；$\\text{Co}^{2+}$ 加 $\\text{SCN}^-$ 在有机相显蓝色，$\\text{Ni}^{2+}$ 遇丁二酮肟生成鲜红色沉淀。"
+  },
+  {
+    "id": "q41",
+    "nodeId": "ch10-iron-cobalt-nickel-redox",
+    "branch": "🟢 元素化学精简版",
+    "isPastExam": false,
+    "trapTag": "铁系氧化还原递变坑",
+    "question": "关于铁、钴、镍氢氧化物性质递变，下列说法正确的是？",
+    "options": [
+      "低价氢氧化物还原性：$\\text{Fe(OH)}_2 < \\text{Co(OH)}_2 < \\text{Ni(OH)}_2$",
+      "高价氢氧化物氧化性：$\\text{Fe(OH)}_3 < \\text{Co(OH)}_3 < \\text{Ni(OH)}_3$",
+      "$\\text{Co(OH)}_3$ 与稀盐酸反应生成 $\\text{CoCl}_3$ 和 $\\text{H}_2\\text{O}$",
+      "$\\text{Ni(OH)}_2$ 露置空气中迅速被氧化为黑色 $\\text{Ni(OH)}_3$"
+    ],
+    "answerIndex": 1,
+    "explanation": "从 $\\text{Fe} \\to \\text{Co} \\to \\text{Ni}$，低价还原性递减、高价氧化性递增：$\\text{Co(OH)}_3$ 和 $\\text{Ni(OH)}_3$ 均为强氧化剂，与盐酸反应会放出 $\\text{Cl}_2$ 而生成 $+2$ 价氯化物。"
+  },
+  {
+    "id": "q42",
+    "nodeId": "ch12-boron-chemistry",
+    "branch": "🟢 元素化学精简版",
+    "isPastExam": false,
+    "trapTag": "硼酸一元酸坑",
+    "question": "关于硼酸 $\\text{H}_3\\text{BO}_3$ 与硼砂 $\\text{Na}_2\\text{B}_4\\text{O}_7\\cdot 10\\text{H}_2\\text{O}$ 的性质，下列说法正确的是？",
+    "options": [
+      "$\\text{H}_3\\text{BO}_3$ 是三元弱酸，可分三步电离出 $3$ 个 $\\text{H}^+$",
+      "$\\text{H}_3\\text{BO}_3$ 是一元 Lewis 弱酸，通过结合水中的 $\\text{OH}^-$ 释放 $1$ 个 $\\text{H}^+$",
+      "硼砂水溶液呈强酸性",
+      "向硼酸中加入甘油等多元醇会使硼酸酸性显著减弱"
+    ],
+    "answerIndex": 1,
+    "explanation": "硼是缺电子原子，$\\text{B(OH)}_3 + \\text{H}_2\\text{O} \\rightleftharpoons [\\text{B(OH)}_4]^- + \\text{H}^+$ 仅为一元 Lewis 弱酸；加多元醇生成螯合物使酸性增强，硼砂水解构成 $\\text{pH}=9.24$ 的碱性标准缓冲液。"
+  },
+  {
+    "id": "q43",
+    "nodeId": "ch12-tin-lead-chemistry",
+    "branch": "🟢 元素化学精简版",
+    "isPastExam": false,
+    "trapTag": "Sn(II)配制与鉴定坑",
+    "question": "实验室配制 $\\text{SnCl}_2$ 溶液时，通常需将其溶于浓盐酸并加入少量金属锡粒，其目的分别是？",
+    "options": [
+      "促进水解、防止还原",
+      "抑制 $\\text{Sn}^{2+}$ 水解、防止 $\\text{Sn}^{2+}$ 被空气氧化为 $\\text{Sn}^{4+}$",
+      "增大溶解度、提供催化剂",
+      "防止生成 $\\text{SnS}_2$ 沉淀"
+    ],
+    "answerIndex": 1,
+    "explanation": "$\\text{SnCl}_2$ 易水解生成白色 $\\text{Sn(OH)Cl}\\downarrow$（加浓盐酸抑制），且因 $\\text{Sn(IV)}$ 更稳定，$\\text{Sn}^{2+}$ 易被氧化（加锡粒发生 $\\text{Sn}^{4+} + \\text{Sn} = 2\\text{Sn}^{2+}$ 防氧化）。"
+  },
+  {
+    "id": "q44",
+    "nodeId": "ch12-tin-lead-chemistry",
+    "branch": "🟢 元素化学精简版",
+    "isPastExam": false,
+    "trapTag": "惰性电子对效应坑",
+    "question": "受第六周期“惰性电子对效应”影响，$\\text{Pb(IV)}$ 极易被还原为 $\\text{Pb(II)}$。下列现象**不能**体现 $\\text{PbO}_2$ 强氧化性的是？",
+    "options": [
+      "酸性条件下将 $\\text{Mn}^{2+}$ 氧化为紫红色 $\\text{MnO}_4^-$",
+      "与浓盐酸共热放出 $\\text{Cl}_2$ 气体",
+      "无法稳定存在 $\\text{PbS}_2$（$\\text{Pb}^{4+}$ 会氧化 $\\text{S}^{2-}$）",
+      "$\\text{PbCl}_2$ 溶于过量浓盐酸生成 $[\\text{PbCl}_4]^{2-}$"
+    ],
+    "answerIndex": 3,
+    "explanation": "$\\text{PbCl}_2 + 2\\text{Cl}^- \\to [\\text{PbCl}_4]^{2-}$ 属于配位溶解反应，无氧化态变化；其余三项均体现 $\\text{Pb(IV)}$ 极强的氧化性。"
+  },
+  {
+    "id": "q45",
+    "nodeId": "ch13-as-sb-bi-chemistry",
+    "branch": "🟢 元素化学精简版",
+    "isPastExam": false,
+    "trapTag": "砷锑铋价态与硫化物坑",
+    "question": "关于 $\\text{As},\\ \\text{Sb},\\ \\text{Bi}$ 及其化合物的递变规律，下列说法正确的是？",
+    "options": [
+      "$+5$ 价氧化物的稳定性依次增强：$\\text{As}_2\\text{O}_5 < \\text{Sb}_2\\text{O}_5 < \\text{Bi}_2\\text{O}_5$",
+      "$+5$ 价氧化性依次增强，故 $\\text{NaBiO}_3$ 是酸性中检验 $\\text{Mn}^{2+}$ 的极强氧化剂",
+      "$\\text{As}_2\\text{S}_3,\\ \\text{Sb}_2\\text{S}_3,\\ \\text{Bi}_2\\text{S}_3$ 均为酸性硫化物，易溶于 $\\text{NaOH}$",
+      "马氏试砷法中，砷镜与锑镜均不溶于 $\\text{NaClO}$ 溶液"
+    ],
+    "answerIndex": 1,
+    "explanation": "受惰性电子对效应影响，从 $\\text{As} \\to \\text{Sb} \\to \\text{Bi}$，+3 价更稳定、+5 价稳定性递减而氧化性剧增（$\\text{NaBiO}_3$ 极强氧化性）；硫化物从酸性($\\text{As}_2\\text{S}_3$)→两性($\\text{Sb}_2\\text{S}_3$)→碱性($\\text{Bi}_2\\text{S}_3$)；砷镜可溶于 $\\text{NaClO}$ 而锑镜不溶。"
+  }
+]

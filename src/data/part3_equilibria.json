@@ -1,0 +1,325 @@
+{
+  "partId": "part3_equilibria",
+  "branch": "🟠 三大平衡大头",
+  "studyOrder": 3,
+  "chapters": [
+    "第6章 酸碱与沉淀平衡",
+    "第7章 氧化还原平衡",
+    "第8章 配合物与配位平衡"
+  ],
+  "nodes": [
+    {
+      "id": "ch6-bronsted-conjugate",
+      "title": "酸碱质子理论与共轭酸碱对常数换算",
+      "chapter": "第6章 酸碱与沉淀平衡",
+      "branch": "🟠 三大平衡大头",
+      "studyOrder": 3,
+      "tags": ["核心概念", "高频计算", "易错排雷"],
+      "summary": "布朗斯特酸碱质子理论以{{质子转移}}为判据：能给出质子 $\\text{H}^+$ 的是{{质子酸}}，能结合质子的是{{质子碱}}，酸碱反应的实质是两个非共轭酸碱对之间的质子传递。相差一个质子的酸和碱构成{{共轭酸碱对}}（如 $\\text{HAc} \\sim \\text{Ac}^-$、$\\text{NH}_4^+ \\sim \\text{NH}_3$、$\\text{H}_2\\text{PO}_4^- \\sim \\text{HPO}_4^{2-}$）。既能给质子又能受质子的物种（如 $\\text{HCO}_3^-, \\text{H}_2\\text{PO}_4^-, \\text{HPO}_4^{2-}, \\text{H}_2\\text{O}$）为{{两性物质}}。共轭酸越强（$K_a^\\ominus$ 越大），其共轭碱越{{弱}}（$K_b^\\ominus$ 越小）。",
+      "formulas": [
+        {
+          "expr": "$K_a^\\ominus \\cdot K_b^\\ominus = K_w^\\ominus = 1.0 \\times 10^{-14}\\quad (\\text{p}K_a^\\ominus + \\text{p}K_b^\\ominus = 14)$",
+          "note": "25°C 时一元共轭酸碱对换算核心式（例如由 $K_a^\\ominus(\\text{HAc})$ 求 $K_b^\\ominus(\\text{Ac}^-)$）"
+        },
+        {
+          "expr": "$K_{a1}^\\ominus \\cdot K_{b2}^\\ominus = K_w^\\ominus,\\quad K_{a2}^\\ominus \\cdot K_{b1}^\\ominus = K_w^\\ominus$",
+          "note": "二元弱酸与共轭二元弱碱的交叉对应关系（以 $\\text{H}_2\\text{S}/\\text{HS}^-/\\text{S}^{2-}$ 为例：$K_a(\\text{HS}^-)=K_{a2}(\\text{H}_2\\text{S})$，$K_b(\\text{HS}^-)=K_{b2}(\\text{S}^{2-})$）"
+        }
+      ],
+      "pitfalls": [
+        "【误判非共轭酸碱对】$\\text{H}_2\\text{CO}_3$ 与 $\\text{CO}_3^{2-}$ 相差 2 个质子，**不是**共轭酸碱对；$\\text{H}_2\\text{PO}_4^-$ 与 $\\text{PO}_4^{3-}$ 也不是。",
+        "【二元弱酸共轭常数角标配错】求 $\\text{S}^{2-}$ 的一级碱解离常数 $K_{b1}(\\text{S}^{2-})$ 时，其共轭酸是 $\\text{HS}^-$，必须用 $K_w^\\ominus / K_{a2}^\\ominus(\\text{H}_2\\text{S})$，切勿误除以 $K_{a1}^\\ominus$！",
+        "【弱酸盐水解即共轭碱解离】质子理论中 $\\text{NaAc}$ 溶液显碱性本质就是 $\\text{Ac}^-$ 的碱解离反应 $\\text{Ac}^- + \\text{H}_2\\text{O} \\rightleftharpoons \\text{HAc} + \\text{OH}^-$，直接按一元弱碱计算。"
+      ]
+    },
+    {
+      "id": "ch6-weak-acid-base-calc",
+      "title": "一元与多元弱酸碱解离平衡计算",
+      "chapter": "第6章 酸碱与沉淀平衡",
+      "branch": "🟠 三大平衡大头",
+      "studyOrder": 3,
+      "tags": ["高频计算", "解题套路", "易错排雷"],
+      "summary": "计算纯一元弱酸（或弱碱）水溶液的 $[\\text{H}_3\\text{O}^+]$（或 $[\\text{OH}^-]$）需依次检验两个近似判据：当 {{$cK_a^\\ominus \\ge 20K_w^\\ominus$}} 时可忽略水的自偶解离；当 {{$c/K_a^\\ominus \\ge 500$}}（且初始无同离子）时可近似 $c - x \\approx c$，直接使用最简式 $[\\text{H}_3\\text{O}^+] = \\sqrt{cK_a^\\ominus}$。多元弱酸分步解离且 $K_{a1}^\\ominus \\gg K_{a2}^\\ominus \\gg K_{a3}^\\ominus$，溶液的 $[\\text{H}_3\\text{O}^+]$ 主要由{{第一步解离}}决定（按一元弱酸处理）；对二元弱酸（如 $\\text{H}_2\\text{S}$），二级酸根浓度近似满足 {{$[\\text{A}^{2-}] \\approx K_{a2}^\\ominus$}}（与初始浓度 $c$ 无关）。",
+      "formulas": [
+        {
+          "expr": "$[\\text{H}_3\\text{O}^+] = \\sqrt{cK_a^\\ominus}\\quad (cK_a^\\ominus \\ge 20K_w^\\ominus\\ \\text{且}\\ c/K_a^\\ominus \\ge 500)$",
+          "note": "最简式，仅适用于纯弱酸/弱碱溶液（$[\\text{A}^-]_0 = [\\text{H}_3\\text{O}^+]_0 = 0$）；一元弱碱将 $K_a$ 换为 $K_b$ 得 $[\\text{OH}^-]$"
+        },
+        {
+          "expr": "$[\\text{H}_3\\text{O}^+] = \\frac{-K_a^\\ominus + \\sqrt{(K_a^\\ominus)^2 + 4cK_a^\\ominus}}{2}\\quad (c/K_a^\\ominus < 500)$",
+          "note": "当 $c/K_a^\\ominus < 500$ 时不能忽略 $x$，必须解一元二次方程 $x^2 + K_a x - cK_a = 0$"
+        },
+        {
+          "expr": "$\\alpha = \\frac{x}{c} \\times 100\\% \\approx \\sqrt{\\frac{K_a^\\ominus}{c}},\\quad K^\\ominus = K_{a1}^\\ominus K_{a2}^\\ominus = \\frac{[\\text{H}_3\\text{O}^+]^2[\\text{S}^{2-}]}{[\\text{H}_2\\text{S}]}$",
+          "note": "稀释定律：浓度 $c$ 越稀，解离度 $\\alpha$ 越大；总解离式仅用于同时平衡计算，不代表 $[\\text{H}_3\\text{O}^+] = 2[\\text{S}^{2-}]$"
+        }
+      ],
+      "steps": [
+        "判断物种性质（弱酸、弱碱或强碱弱酸盐如 $\\text{NaAc}$ 折算为弱碱），必要时用 $K_b = K_w / K_a$ 算出对应常数。",
+        "检验 $cK \\ge 20K_w$（忽略水）和 $c/K \\ge 500$（忽略 $c - x$ 中的 $x$）。",
+        "若满足双判据直接用最简式 $\\sqrt{cK}$；若 $c/K < 500$ 则解一元二次方程求 $x$，再算 $\\text{pH}$ 或 $\\alpha$。",
+        "若为多元弱酸（$K_{a1}/K_{a2} > 10^3$），第一步求 $[\\text{H}_3\\text{O}^+] \\approx [\\text{HA}^-]$，再代入 $K_{a2}$ 得 $[\\text{A}^{2-}] \\approx K_{a2}^\\ominus$。"
+      ],
+      "pitfalls": [
+        "【有同离子时误套最简式 $\\sqrt{cK}$】最简式仅在 $[\\text{A}^-]_0 = 0$ 时成立！若氨水中加入 $(\\text{NH}_4)_2\\text{SO}_4$，必须按同离子平衡或缓冲公式计算。",
+        "【误以为 $\\text{H}_2\\text{S}$ 水溶液中 $[\\text{H}_3\\text{O}^+] = 2[\\text{S}^{2-}]$】总反应 $\\text{H}_2\\text{S} + 2\\text{H}_2\\text{O} \\rightleftharpoons 2\\text{H}_3\\text{O}^+ + \\text{S}^{2-}$ 只是分步平衡加和，计量系数比不等于浓度比，实际 $[\\text{H}_3\\text{O}^+] \\approx [\\text{HS}^-] \\gg [\\text{S}^{2-}]$。",
+        "【忽视 $c/K < 500$ 直接开方】如 $1.0\\times 10^{-5}\\ \\text{mol}\\cdot\\text{L}^{-1}$ $\\text{HAc}$ 溶液，$c/K_a < 500$，解离度高达 $71\\%$，绝不能忽略 $x$。"
+      ]
+    },
+    {
+      "id": "ch6-buffer-neutralization",
+      "title": "缓冲溶液与酸碱中和反应后 pH 计算",
+      "chapter": "第6章 酸碱与沉淀平衡",
+      "branch": "🟠 三大平衡大头",
+      "studyOrder": 3,
+      "tags": ["高频计算", "解题套路", "易错排雷"],
+      "summary": "缓冲溶液由较高浓度的弱酸及其{{共轭碱}}（或弱碱及其共轭酸）组成，利用{{同离子效应}}和抗酸/抗碱组分消耗外加少量酸碱，使溶液在加入少量酸、碱或适度稀释时 $\\text{pH}$ 基本不变。配制缓冲溶液时，应选择 $\\text{p}K_a^\\ominus$ 尽可能接近目标 $\\text{pH}$ 的缓冲对，有效缓冲范围为 {{$\\text{pH} = \\text{p}K_a^\\ominus \\pm 1$}}（即缓冲比在 $0.1 \\sim 10$ 之间）。酸碱混合中和后须先按完全反应确定剩余物种，再归类计算 $\\text{pH}$。",
+      "formulas": [
+        {
+          "expr": "$\\text{pH} = \\text{p}K_a^\\ominus - \\lg\\frac{c_{\\text{酸}}}{c_{\\text{碱}}} = \\text{p}K_a^\\ominus + \\lg\\frac{c_{\\text{碱}}}{c_{\\text{酸}}}$",
+          "note": "汉德森-哈塞尔巴赫公式（酸性缓冲对 $\\text{HA} \\sim \\text{A}^-$）；注意平衡浓度近似等于初始浓度"
+        },
+        {
+          "expr": "$\\text{pOH} = \\text{p}K_b^\\ominus - \\lg\\frac{c_{\\text{碱}}}{c_{\\text{酸}}}\\quad \\text{或}\\quad \\text{pH} = 14 - \\text{p}K_b^\\ominus - \\lg\\frac{c_{\\text{酸}}}{c_{\\text{碱}}}$",
+          "note": "碱性缓冲对（如 $\\text{NH}_3 \\sim \\text{NH}_4^+$）；若用 $(\\text{NH}_4)_2\\text{SO}_4$ 固体配制，注意 $1\\ \\text{mol}$ 盐提供 $2\\ \\text{mol}\\ \\text{NH}_4^+$！"
+        }
+      ],
+      "table": {
+        "headers": ["弱酸($\\text{HA}$) + 强碱($\\text{NaOH}$) 混合情况", "反应后主要溶质", "pH 计算方法"],
+        "rows": [
+          ["弱酸过量 + 强碱不足", "剩余 $\\text{HA}$ + 生成的 $\\text{A}^-$", "按**缓冲溶液**汉德森公式计算（当 $n_{\\text{HA}}=n_{\\text{A}^-}$ 时 $\\text{pH}=\\text{p}K_a^\\ominus$）"],
+          ["恰好完全中和（计量点）", "纯 $\\text{NaA}$（一元弱碱 $\\text{A}^-$）", "按**一元弱碱**计算：$[\\text{OH}^-] = \\sqrt{c_{\\text{A}^-} K_b^\\ominus}$，注意体积加和稀释！"],
+          ["弱酸不足 + 强碱过量", "剩余强碱 $\\text{OH}^-$ + $\\text{A}^-$", "忽略弱碱解离，直接按**剩余强碱**浓度计算 $\\text{pOH}$ 与 $\\text{pH}$"]
+        ]
+      },
+      "pitfalls": [
+        "【忘记 $(\\text{NH}_4)_2\\text{SO}_4$ 的 2 倍系数】$0.01\\ \\text{mol}\\ (\\text{NH}_4)_2\\text{SO}_4$ 溶于 $100\\ \\text{mL}$ 氨水，$[\\text{NH}_4^+] = 0.20\\ \\text{mol}\\cdot\\text{L}^{-1}$ 而非 $0.10$；反算所需 $(\\text{NH}_4)_2\\text{SO}_4$ 质量时别忘除以 $2$。",
+        "【混合后忘记体积加和】两溶液混合计算浓度（尤其是恰好中和算 $c_{\\text{A}^-}$ 和强碱过量算 $[\\text{OH}^-]$）必须除以总体积 $V_1 + V_2$（缓冲比 $c_{\\text{酸}}/c_{\\text{碱}} = n_{\\text{酸}}/n_{\\text{碱}}$ 体积可约去）。",
+        "【汉德森公式正负号记混】口诀：“减酸除碱，加碱除酸”（$\\text{pH} = \\text{p}K_a - \\lg(c_{\\text{酸}}/c_{\\text{碱}})$）。"
+      ]
+    },
+    {
+      "id": "ch6-ksp-precipitation",
+      "title": "溶度积规则、沉淀溶解、分步沉淀与沉淀转化",
+      "chapter": "第6章 酸碱与沉淀平衡",
+      "branch": "🟠 三大平衡大头",
+      "studyOrder": 3,
+      "tags": ["高频计算", "解题套路", "易错排雷"],
+      "summary": "溶度积 $K_{sp}^\\ominus$ 仅与难溶电解质本性和{{温度}}有关。由离子积 $J$ 与 $K_{sp}^\\ominus$ 比较判定方向：$J > K_{sp}^\\ominus$ 生成沉淀，$J = K_{sp}^\\ominus$ 饱和平衡，$J < K_{sp}^\\ominus$ 不沉淀或沉淀溶解。被沉淀离子残余浓度 {{$\\le 10^{-5}\\ \\text{mol}\\cdot\\text{L}^{-1}$}} 视为沉淀完全。通过酸碱反应（生成水、弱碱、弱酸）降低离子浓度可使沉淀溶解；沉淀转化易从溶解度大的转化为溶解度更小的沉淀，平衡常数 $K^\\ominus = K_{sp,\\text{旧}}^\\ominus / K_{sp,\\text{新}}^\\ominus$。",
+      "formulas": [
+        {
+          "expr": "$K_{sp}^\\ominus(\\text{A}_m\\text{B}_n) = m^m n^n s^{m+n}\\quad (\\text{AB: }s^2,\\ \\text{AB}_2/\\text{A}_2\\text{B: }4s^3,\\ \\text{AB}_3: 27s^4,\\ \\text{A}_3\\text{B}_2: 108s^5)$",
+          "note": "仅适用于**纯水**中的饱和溶液！存在同离子时严禁套用，必须代回 $K_{sp}^\\ominus = [\\text{A}^{n+}]^m[\\text{B}^{m-}]^n$"
+        },
+        {
+          "expr": "$\\text{生成水：}K^\\ominus = \\frac{K_{sp}^\\ominus}{(K_w^\\ominus)^n},\\quad \\text{生成弱碱：}K^\\ominus = \\frac{K_{sp}^\\ominus}{(K_b^\\ominus)^n},\\quad \\text{生成弱酸(MS)：}K^\\ominus = \\frac{K_{sp}^\\ominus}{K_{a1}^\\ominus K_{a2}^\\ominus}$",
+          "note": "酸碱溶解沉淀的三大平衡常数（由多重平衡规则推导），溶解所需酸/铵盐的初始浓度 = 消耗量 + 平衡维持量！"
+        },
+        {
+          "expr": "$K_{\\text{转化}}^\\ominus = \\frac{K_{sp,\\text{旧}}^\\ominus}{K_{sp,\\text{新}}^\\ominus}$",
+          "note": "同类型沉淀转化平衡常数（如 $\\text{CaSO}_4 + \\text{CO}_3^{2-} \\rightleftharpoons \\text{CaCO}_3 + \\text{SO}_4^{2-}$）"
+        }
+      ],
+      "steps": [
+        "【分步沉淀分离套路】分别算出两种离子**开始沉淀**所需的沉淀剂浓度，需求浓度小者先沉淀。",
+        "算出先沉淀离子**沉淀完全**（残余浓度 $= 10^{-5}\\ \\text{mol}\\cdot\\text{L}^{-1}$）时的沉淀剂浓度 $c_1$。",
+        "比较 $c_1$ 与后沉淀离子开始沉淀浓度 $c_2$：若 $c_1 < c_2$（或代入 $c_1$ 算后沉淀离子的 $J < K_{sp}^\\ominus$），则可以完全分离。",
+        "将 $c_1 \\sim c_2$ 换算为对应的 $\\text{pH}$ 范围（如 $\\text{Fe}^{3+}$ 与 $\\text{Ni}^{2+}$ 分离 $\\text{pH}$ 为 $2.8 \\sim 6.7$）。"
+      ],
+      "pitfalls": [
+        "【不同类型难溶盐直接比 $K_{sp}^\\ominus$ 大小】只有**相同类型**（如都是 AB 型）才能直接比 $K_{sp}^\\ominus$ 判溶解度大小；不同类型（如 $\\text{AgCl}$ 与 $\\text{Ag}_2\\text{CrO}_4$）必须换算成溶解度 $s$ 比较！",
+        "【沉淀溶解计算漏加消耗的酸/铵盐】如溶解 $0.10\\ \\text{mol}\\ \\text{ZnS}$ 需稀盐酸浓度：$[\\text{H}^+]_{\\text{初始}} = [\\text{H}^+]_{\\text{平衡}} + 2 \\times 0.10$；漏加消耗量是高频丢分点。",
+        "【$\\text{H}_2\\text{S}$ 沉淀金属离子控制酸度】在饱和 $\\text{H}_2\\text{S}$ 溶液中 $[\\text{S}^{2-}] = K_{a1}K_{a2}[\\text{H}_2\\text{S}]/[\\text{H}_3\\text{O}^+]^2$，酸性条件下可沉淀 $\\text{Pb}^{2+},\\text{Bi}^{3+},\\text{Cu}^{2+},\\text{Cd}^{2+},\\text{Sn}^{2+},\\text{Hg}^{2+}$，而 $\\text{Fe}^{2+},\\text{Co}^{2+},\\text{Ni}^{2+},\\text{Zn}^{2+},\\text{Mn}^{2+}$ 留在溶液中。"
+      ]
+    },
+    {
+      "id": "ch7-redox-galvanic-cell",
+      "title": "离子-电子法配平、原电池符号与标准电极电势",
+      "chapter": "第7章 氧化还原平衡",
+      "branch": "🟠 三大平衡大头",
+      "studyOrder": 3,
+      "tags": ["核心概念", "解题套路", "易错排雷"],
+      "summary": "氧化还原方程式采用{{离子-电子法}}配平，核心是质量守恒、电荷守恒与介质匹配（酸性缺氧加 $\\text{H}_2\\text{O}$/补 $\\text{H}^+$；碱性缺氧加 $\\text{OH}^-$/补 $\\text{H}_2\\text{O}$）。原电池中{{负极}}发生氧化反应（写左），{{正极}}发生还原反应（写右），电极符号顺序由内向外为“溶液 $|$ 气体 $|$ 非金属固体 $|$ 金属”，无导电金属时须加{{惰性电极 Pt}}。标准电极电势 $E^\\ominus$ 均为{{还原电势}}，是强度性质，其数值与符号和反应方向及{{化学计量系数无关}}；$E^\\ominus$ 越大，氧化型氧化性越强，还原型还原性越弱。",
+      "steps": [
+        "【原电池正负极判定】未指明电池反应方向时：$E$ 高作正极、$E$ 低作负极；已指明电池反应式时：被还原者作正极、被氧化者作负极。",
+        "【写电极反应与符号】正极写还原（$+ze^-$），负极写氧化（$\\to \\dots + ze^-$）；电池符号格式为 `-) 负极 | 溶液 || 溶液 | 正极 (+`，同相组分用逗号 `,` 分隔，异相用单竖线 `|`，盐桥用双竖线 `||`。",
+        "【查电极电势表】反应物或产物含 $\\text{H}^+$（或离子仅酸性存在如 $\\text{Fe}^{3+}$）查酸表；含 $\\text{OH}^-$ 查碱表。",
+        "【检查难溶物与弱电解质】遇难溶盐（如 $\\text{CuS}, \\text{AgCl}$）或弱酸（如 $\\text{HAc}$）必须写分子式，切勿拆成游离离子。"
+      ],
+      "pitfalls": [
+        "【写错电池符号漏掉介质或惰性电极】如 $\\text{MnO}_4^-/\\text{Mn}^{2+}$ 必须写上 $\\text{H}^+$ 和惰性电极 `Pt`；$\\text{Pb}^{2+} + \\text{Cu} + \\text{S}^{2-} \\to \\text{Pb} + \\text{CuS}$ 负极必须写成 `-) Cu | CuS | S2-`，绝不能写成 `Cu | Cu2+`。",
+        "【将 $E^\\ominus$ 乘以计量系数或变号】如 $\\text{Cl}_2 + 2e^- \\to 2\\text{Cl}^-$ 与 $\\frac{1}{2}\\text{Cl}_2 + e^- \\to \\text{Cl}^-$ 的 $E^\\ominus$ 完全相同（均为 $1.358\\ \\text{V}$）；写负极氧化反应时 $E^\\ominus$ 也不变号。",
+        "【忽略弱电解质】原电池 `-) Zn | Zn2+ || Ac-, HAc | H2 | Pt (+` 的总反应是 $\\text{Zn} + 2\\text{HAc} = \\text{Zn}^{2+} + \\text{H}_2 + 2\\text{Ac}^-$，不能写成 $\\text{Zn} + 2\\text{H}^+$。"
+      ]
+    },
+    {
+      "id": "ch7-nernst-insoluble-electrode",
+      "title": "能斯特方程与难溶盐电极等效电势",
+      "chapter": "第7章 氧化还原平衡",
+      "branch": "🟠 三大平衡大头",
+      "studyOrder": 3,
+      "tags": ["高频计算", "解题套路", "易错排雷"],
+      "summary": "{{能斯特方程}}定量描述浓度、气体分压和溶液酸度对电极电势的影响，必须与配平的{{还原半反应}}成对出现。纯固体、纯液体不写入，气体用相对分压 $p/p^\\ominus$，介质在氧化型一侧写分子、在还原型一侧写分母；因此增大 $[\\text{H}^+]$ 会显著提高含氧酸根（如 $\\text{MnO}_4^-, \\text{Cr}_2\\text{O}_7^{2-}$）的氧化能力。当体系形成沉淀时，可利用{{等效电势}}（同一元素发生相同氧化态变化的两个电对电势相等，如 $E_{\\text{AgCl/Ag}} = E_{\\text{Ag}^+/\\text{Ag}}$）求难溶盐电极的标准电势：氧化型生成沉淀使 $E$ {{降低}}，还原型生成沉淀使 $E$ {{升高}}。",
+      "formulas": [
+        {
+          "expr": "$E = E^\\ominus + \\frac{0.0592}{z}\\lg\\frac{[\\text{氧化型}]^p}{[\\text{还原型}]^q}\\quad (25^\\circ\\text{C},\\ p\\text{氧化型} + ze^- \\to q\\text{还原型})$",
+          "note": "注意 $z$ 为电极反应转移电子数，若计量系数加倍，$z$ 与指数 $p, q$ 同时加倍，算出的 $E$ 不变"
+        },
+        {
+          "expr": "$E^\\ominus(\\text{AgX/Ag}) = E^\\ominus(\\text{Ag}^+/\\text{Ag}) + 0.0592\\lg K_{sp}^\\ominus(\\text{AgX})$",
+          "note": "难溶盐等效电势推论（此时 $[\\text{X}^-] = 1.0\\ \\text{mol}\\cdot\\text{L}^{-1}$）；若求非标态则用 $E = E^\\ominus(\\text{AgX/Ag}) + 0.0592\\lg(1/[\\text{X}^-])$"
+        },
+        {
+          "expr": "$E^\\ominus(\\text{CuS/Cu}) = E^\\ominus(\\text{Cu}^{2+}/\\text{Cu}) + \\frac{0.0592}{2}\\lg K_{sp}^\\ominus(\\text{CuS})$",
+          "note": "甘汞电极 $\\text{Hg}_2\\text{Cl}_2 + 2e^- \\to 2\\text{Hg} + 2\\text{Cl}^-$ 与 $\\text{AgCl/Ag}$ 均为常用参比电极"
+        }
+      ],
+      "steps": [
+        "写出难溶盐电极的还原半反应（如 $\\text{AgBr} + e^- \\to \\text{Ag} + \\text{Br}^-$），明确标态含义是介质离子浓度 $[\\text{Br}^-] = 1.0\\ \\text{mol}\\cdot\\text{L}^{-1}$。",
+        "写出对应的简单金属离子电对（$\\text{Ag}^+ + e^- \\to \\text{Ag}$），利用等效电势原理 $E(\\text{AgBr/Ag}) = E(\\text{Ag}^+/\\text{Ag})$。",
+        "由沉淀溶解平衡 $[\\text{Ag}^+] = K_{sp}^\\ominus(\\text{AgBr}) / [\\text{Br}^-]$，代入简单电极的能斯特方程即可求出 $E^\\ominus(\\text{AgBr/Ag})$ 或任意 $[\\text{Br}^-]$ 下的 $E$。"
+      ],
+      "pitfalls": [
+        "【写能斯特方程漏写介质 $\\text{H}^+$ 及其高次幂】如 $\\text{MnO}_4^- + 8\\text{H}^+ + 5e^- \\to \\text{Mn}^{2+} + 4\\text{H}_2\\text{O}$，分子中必须是 $[\\text{MnO}_4^-][\\text{H}^+]^8$，漏掉 8 次方会彻底算错。",
+        "【混淆难溶盐电极的“标准态”】$E^\\ominus(\\text{AgCl/Ag})$ 对应的是 $[\\text{Cl}^-] = 1.0\\ \\text{mol}\\cdot\\text{L}^{-1}$（此时 $[\\text{Ag}^+] = K_{sp}^\\ominus$），而**不是** $[\\text{Ag}^+] = 1.0\\ \\text{mol}\\cdot\\text{L}^{-1}$！",
+        "【气体分压未除以 $100\\ \\text{kPa}$】如氯电极 $p(\\text{Cl}_2) = 300\\ \\text{kPa}$，代入能斯特方程分子应为 $300/100 = 3.0$，而非 $300$。"
+      ]
+    },
+    {
+      "id": "ch7-emf-direction-equilibrium",
+      "title": "电动势应用、氧化还原方向判据与平衡常数",
+      "chapter": "第7章 氧化还原平衡",
+      "branch": "🟠 三大平衡大头",
+      "studyOrder": 3,
+      "tags": ["高频计算", "解题套路", "易错排雷"],
+      "summary": "原电池电动势 $E = E_+ - E_-$，与热力学吉布斯自由能变直接关联：{{$\\Delta_r G_m = -zFE$}}。因此当 $E > 0$（即 $E_{\\text{氧化剂}} > E_{\\text{还原剂}}$）时，反应正向自发进行；$E = 0$ 达平衡；$E < 0$ 逆向自发。离子能否共存的实质是判断可能发生的氧化还原反应是否满足 $E > 0$。标准电动势 $E^\\ominus$ 决定反应进行的完全程度，通过 {{$\\lg K^\\ominus = zE^\\ominus / 0.0592$}} 可直接求氧化还原反应的平衡常数。",
+      "formulas": [
+        {
+          "expr": "$E = E_{\\text{正}} - E_{\\text{负}},\\quad \\Delta_r G_m = -zFE,\\quad \\Delta_r G_m^\\ominus = -zFE^\\ominus$",
+          "note": "法拉第常数 $F = 96485\\ \\text{C}\\cdot\\text{mol}^{-1}$，$z$ 为总反应转移电子数；$\\Delta_r G_m$ 单位为 $\\text{J}\\cdot\\text{mol}^{-1}$"
+        },
+        {
+          "expr": "$\\lg K^\\ominus = \\frac{zE^\\ominus}{0.0592}\\quad (25^\\circ\\text{C})$",
+          "note": "高频大题公式！由 $E^\\ominus = E_+^\\ominus - E_-^\\ominus$ 一步算出氧化还原反应标准平衡常数 $K^\\ominus$"
+        }
+      ],
+      "pitfalls": [
+        "【浓差电池标态与非标态混淆】浓差电池 `-) M | M2+(c1) || M2+(c2) | M (+` 的标准电动势 $E^\\ominus = 0\\ \\text{V}$；只有当 $c_2 > c_1$ 时，$E = \\frac{0.0592}{2}\\lg(c_2/c_1) > 0$ 才能自发放电。",
+        "【判断反应方向误把 $E^\\ominus$ 当万能】当两个电对的 $E^\\ominus$ 很接近（如 $|\\Delta E^\\ominus| < 0.2\\ \\text{V}$，例 $\\text{H}_3\\text{AsO}_4/\\text{H}_3\\text{AsO}_3$ 与 $\\text{I}_2/\\text{I}^-$）或加入沉淀剂/改变酸度时，必须计算实际电势 $E$（而非只看 $E^\\ominus$），甚至可能发生正负极反转（如 $\\text{Cu}^{2+}/\\text{Cu}$ 加 $\\text{Na}_2\\text{S}$ 后 $E$ 降为 $-0.70\\ \\text{V}$ 反低于 $\\text{Pb}^{2+}/\\text{Pb}$）。",
+        "【共存题漏看氧化态】判断 $\\text{Fe}^{3+}$ 与 $\\text{Cu}$ 能否共存：因 $E^\\ominus(\\text{Fe}^{3+}/\\text{Fe}^{2+}) = 0.771\\ \\text{V} > E^\\ominus(\\text{Cu}^{2+}/\\text{Cu}) = 0.342\\ \\text{V}$，反应 $2\\text{Fe}^{3+} + \\text{Cu} \\to 2\\text{Fe}^{2+} + \\text{Cu}^{2+}$ 自发，不能共存；而 $\\text{Cu}^{2+}$ 与 $\\text{Fe}^{2+}$ 可以共存。"
+      ]
+    },
+    {
+      "id": "ch7-latimer-diagram",
+      "title": "元素电势图（拉铁摩图）与歧化/跨态电势计算",
+      "chapter": "第7章 氧化还原平衡",
+      "branch": "🟠 三大平衡大头",
+      "studyOrder": 3,
+      "tags": ["选看拓展", "解题套路", "高频计算"],
+      "summary": "将同一元素的不同氧化态按氧化值{{由高到低}}排列，在相邻物种间标出标准电极电势即得{{元素电势图}}（拉铁摩图）。其两大应用：一是判断中间氧化态能否发生{{歧化反应}}，判据为 {{$E_{\\text{右}}^\\ominus > E_{\\text{左}}^\\ominus$}}（反之则可发生归中反应）；二是利用 $\\Delta_r G_m^\\ominus$ 具有加和性而 $E^\\ominus$ 不具加和性，按电子数加权平均计算跨越多个氧化态的未知电对电势。",
+      "formulas": [
+        {
+          "expr": "$\\text{歧化判据：}E_{\\text{右}}^\\ominus > E_{\\text{左}}^\\ominus\\quad (\\text{氧化值由高到低排列：}A \\xrightarrow{E_{\\text{左}}^\\ominus} B \\xrightarrow{E_{\\text{右}}^\\ominus} C)$",
+          "note": "如 $\\text{Cu}^{2+} \\xrightarrow{0.163} \\text{Cu}^+ \\xrightarrow{0.521} \\text{Cu}$，$E_{\\text{右}} > E_{\\text{左}}$，故 $\\text{Cu}^+$ 歧化；$\\text{O}_2 \\xrightarrow{0.70} \\text{H}_2\\text{O}_2 \\xrightarrow{1.78} \\text{H}_2\\text{O}$，故 $\\text{H}_2\\text{O}_2$ 歧化"
+        },
+        {
+          "expr": "$E^\\ominus = \\frac{n_1 E_1^\\ominus + n_2 E_2^\\ominus + \\cdots + n_k E_k^\\ominus}{n_1 + n_2 + \\cdots + n_k}$",
+          "note": "本质来自 $\\Delta_r G_m^\\ominus = \\sum \\Delta_r G_{m,i}^\\ominus \\implies -nFE^\\ominus = -\\sum n_i FE_i^\\ominus$；例：$E^\\ominus(\\text{Fe}^{3+}/\\text{Fe}) = (1\\times 0.771 + 2\\times(-0.447))/3 = -0.041\\ \\text{V}$"
+        }
+      ],
+      "pitfalls": [
+        "【直接把两段电极电势相加】电极电势 $E^\\ominus$ 是强度性质，**没有加和性**！必须乘以各自转移电子数 $n_i$ 后加和，再除以总电子数。",
+        "【氧化值排列方向弄反导致歧化判据写反】$E_{\\text{右}}^\\ominus > E_{\\text{左}}^\\ominus$ 的前提是元素电势图按氧化值**从左到右由高到低**排列；若题目倒排，须回到本质 $E_{\\text{作氧化剂}}^\\ominus > E_{\\text{作还原剂}}^\\ominus$ 判断。"
+      ]
+    },
+    {
+      "id": "ch8-coordination-basics-naming",
+      "title": "配合物组成、配位数与系统命名法",
+      "chapter": "第8章 配合物与配位平衡",
+      "branch": "🟠 三大平衡大头",
+      "studyOrder": 3,
+      "tags": ["核心概念", "解题套路", "易错排雷"],
+      "summary": "配合物由{{内界}}（配位单元 `[...]`，由中心原子/离子 M 与配体 L 以配位键 $\\text{L} \\to \\text{M}$ 结合，水溶液中几乎不解离）和{{外界}}（简单离子，水溶液中完全解离）构成，可无外界但不能无内界。{{配位数}}等于直接与中心原子成键的{{配位原子数}}（单齿配体为配体数，多齿配体如乙二胺 en 二齿、草酸根 OX 二齿、EDTA 六齿须乘以齿数）。配合物命名总体{{从右向左}}，内界遵循“配体数 + 配体名 + 合 + 中心原子名(罗马数字氧化值)”。",
+      "steps": [
+        "判断化合物类型确定整体框架：配位盐“某化/某酸某”（如三氯化…、…酸钾），配位酸“…酸”，配位碱“氢氧化…”，中性配合物直接写内界。",
+        "排定内界不同配体的先后顺序：①先无机配体后有机配体；②先阴离子配体后中性分子配体；③同类配体按配位原子元素符号英文字母表顺序排列。",
+        "使用规范配体名（并用 `·` 分隔不同配体）：$\\text{CO}$ 羰基、$\\text{OH}^-$ 羟基、$\\text{CN}^-$ 氰、$\\text{NO}_2^-$(N配位) 硝基、$\\text{ONO}^-$(O配位) 亚硝基、$\\text{SCN}^-$(S配位) 硫氰酸根、$\\text{NCS}^-$(N配位) 异硫氰酸根。",
+        "标出中心原子氧化值（用带括号罗马数字，氧化值为 0 时如 $[\\text{Ni(CO)}_4]$ 四羰基合镍不标）。"
+      ],
+      "pitfalls": [
+        "【把配体个数当成配位数】对多齿配体必须乘齿数：如 $[\\text{Co(en)}_3]\\text{Cl}_3$ 配体数为 3，但 en 为二齿配体，配位数 $= 3 \\times 2 = 6$；$[\\text{Ca(EDTA)}]^{2-}$ 配位数 $= 6$。",
+        "【混淆配体游离态名称与配体名】如 $\\text{K}[\\text{PtCl}_3(\\text{NH}_3)]$ 应命名为“三氯·氨合铂(II)酸钾”（先阴离子氯、后中性氨，注意是“氨”不是“铵”）；$\\text{OH}^-$ 在内界叫“羟基”，在外界叫“氢氧化”。",
+        "【配离子电荷算错】配离子电荷 = 中心原子氧化值 + 各配体电荷代数和（注意 $\\text{en, NH}_3, \\text{H}_2\\text{O}, \\text{CO}$ 为 0 电荷，$\\text{OX}^{2-}$ 为 $-2$，$\\text{EDTA}$ 为 $-4$）。"
+      ]
+    },
+    {
+      "id": "ch8-coordination-vb-hybrid",
+      "title": "配合物价键理论、杂化构型与内外轨型判定",
+      "chapter": "第8章 配合物与配位平衡",
+      "branch": "🟠 三大平衡大头",
+      "studyOrder": 3,
+      "tags": ["高频计算", "解题套路", "易错排雷"],
+      "summary": "配合物价键理论认为中心离子提供空杂化轨道，接纳配体的孤对电子形成配位键。仅用最外层轨道（$ns, np, nd$）杂化的称为{{外轨型配合物}}（如 $sp^3, sp^3d^2$，中心离子 $(n-1)d$ 电子不重排、未成对电子多、磁矩大、共价性弱）；同时动用次外层 $(n-1)d$ 空轨道杂化的称为{{内轨型配合物}}（如 $dsp^2, d^2sp^3$，常伴随 $d$ 电子重排成对、磁矩减小、共价性强、稳定性{{大于}}外轨型）。",
+      "formulas": [
+        {
+          "expr": "$\\mu = \\sqrt{n(n+2)}\\ \\text{BM}$",
+          "note": "唯自旋磁矩公式：由实测磁矩 $\\mu$ 反推未成对电子数 $n$（$n=0\\to 0,\\ 1\\to 1.73,\\ 2\\to 2.83,\\ 3\\to 3.87,\\ 4\\to 4.90,\\ 5\\to 5.92$）"
+        }
+      ],
+      "steps": [
+        "写出自由中心离子的价电子构型（按第 4 章 $n+0.4l$ 规则先剥离 $ns$ 电子，如 $\\text{Fe}^{3+}:3d^5,\\ \\text{Co}^{3+}:3d^6,\\ \\text{Ni}^{2+}:3d^8$）。",
+        "由题给实测磁矩 $\\mu$（或顺/反磁性）通过 $\\mu = \\sqrt{n(n+2)}$ 算出配离子中未成对电子数 $n$。",
+        "对比自由离子与配离子的 $n$，在 5 个 $(n-1)d$ 轨道中排布电子，看能否空出 1 个（四配位）或 2 个（六配位）$(n-1)d$ 轨道。",
+        "确定杂化方式、内外轨型与空间构型（注意：价键理论不能解释配合物颜色，也不能定量预测内外轨成因）。"
+      ],
+      "table": {
+        "headers": ["配位数", "杂化类型", "轨道类型", "空间构型", "经典对比实例"],
+        "rows": [
+          ["2", "$sp$", "—", "直线形", "$[\\text{Ag(NH}_3)_2]^+,\\ [\\text{Cu(NH}_3)_2]^+,\\ [\\text{Ag(CN)}_2]^-$"],
+          ["4", "$sp^3$", "外轨型", "正四面体", "$[\\text{Ni(NH}_3)_4]^{2+}$（顺磁 $n=2$）、$[\\text{Zn(NH}_3)_4]^{2+}$"],
+          ["4", "$dsp^2$", "内轨型", "平面正方形", "$[\\text{Ni(CN)}_4]^{2-}$（反磁 $n=0$）、$[\\text{Pt(NH}_3)_4]^{2+}$"],
+          ["6", "$sp^3d^2$", "外轨型", "正八面体", "$[\\text{CoF}_6]^{3-}$（$n=4$）、$[\\text{FeF}_6]^{3-}$（$n=5,\\ \\mu=5.88$）"],
+          ["6", "$d^2sp^3$", "内轨型", "正八面体", "$[\\text{Co(NH}_3)_6]^{3+}$（反磁 $n=0$）、$[\\text{Fe(CN)}_6]^{4-}$"]
+        ]
+      },
+      "pitfalls": [
+        "【忘记区分 $sp^3$ 与 $dsp^2$ 的构型】四配位中 $sp^3$ 是**正四面体**，$dsp^2$ 是**平面正方形**；六配位中 $sp^3d^2$ 和 $d^2sp^3$ 均为正八面体，但磁性与稳定性截然不同。",
+        "【中心离子 $d$ 电子数算错】如 $\\text{Co}^{3+}$ 是 $3d^6$（不是 $3d^7$），$\\text{Fe}^{3+}$ 是 $3d^5$，写错 $d$ 电子数会导致后续内外轨判断全错。",
+        "【$d^1 \\sim d^3$ 离子无需重排即成内轨】若中心离子为 $d^1, d^2, d^3$（如 $\\text{Cr}^{3+}: 3d^3$），原本就有 2 个空 $(n-1)d$ 轨道，六配位直接形成 $d^2sp^3$ 内轨型且未成对电子数不变。"
+      ]
+    },
+    {
+      "id": "ch8-coordination-equilibria",
+      "title": "配位平衡常数、配位溶解沉淀与配离子转化",
+      "chapter": "第8章 配合物与配位平衡",
+      "branch": "🟠 三大平衡大头",
+      "studyOrder": 3,
+      "tags": ["高频计算", "解题套路", "易错排雷"],
+      "summary": "配离子形成反应的平衡常数为总{{稳定常数}} $K_{\\text{稳}}^\\ominus$（等于各级逐级稳定常数连乘积 $K_1^\\ominus K_2^\\ominus \\cdots K_n^\\ominus$），其倒数为{{不稳定常数}} $K_{\\text{不稳}}^\\ominus$。在配体过量时，忽略逐级解离，近似认为中心离子几乎全部转化为最高配位数配离子，再由解离平衡求游离金属离子浓度。配位平衡与沉淀溶解平衡耦合时，溶解反应平衡常数 {{$K^\\ominus = K_{sp}^\\ominus \\cdot K_{\\text{稳}}^\\ominus$}}；两种配离子相互转化时，平衡常数 {{$K^\\ominus = K_{\\text{稳,后}}^\\ominus / K_{\\text{稳,前}}^\\ominus$}}。",
+      "formulas": [
+        {
+          "expr": "$K_{\\text{稳}}^\\ominus = \\frac{[\\text{ML}_n]}{[\\text{M}][\\text{L}]^n} = \\frac{1}{K_{\\text{不稳}}^\\ominus} = K_1^\\ominus K_2^\\ominus \\cdots K_n^\\ominus$",
+          "note": "$K_{\\text{稳}}^\\ominus$ 越大，配离子越稳定，溶液中游离中心离子浓度 $[\\text{M}]$ 越小"
+        },
+        {
+          "expr": "$\\text{配位溶解沉淀：}K^\\ominus = K_{sp}^\\ominus \\cdot K_{\\text{稳}}^\\ominus$",
+          "note": "如 $\\text{AgCl(s)} + 2\\text{NH}_3 \\rightleftharpoons [\\text{Ag(NH}_3)_2]^+ + \\text{Cl}^-$，$K^\\ominus = K_{sp}^\\ominus(\\text{AgCl}) \\cdot K_{\\text{稳}}^\\ominus([\\text{Ag(NH}_3)_2]^+)$"
+        },
+        {
+          "expr": "$\\text{配离子转化：}K^\\ominus = \\frac{K_{\\text{稳,新}}^\\ominus}{K_{\\text{稳,旧}}^\\ominus}$",
+          "note": "对比记忆：沉淀转化是“旧/新”（$K_{sp,\\text{旧}}/K_{sp,\\text{新}}$），配离子转化是“新/旧”（$K_{\\text{稳,新}}/K_{\\text{稳,旧}}$）！"
+        }
+      ],
+      "steps": [
+        "【配体过量求游离 $[\\text{M}]$】假设金属离子完全形成 $[\\text{ML}_n]$，算出过量配体浓度 $[\\text{L}]_{\\text{剩}} = c_L - n c_M$，代入 $K_{\\text{稳}}^\\ominus$ 求极微量的 $[\\text{M}]$。",
+        "【判断配离子溶液中加沉淀剂是否沉淀】将算出的游离 $[\\text{M}]$ 与沉淀剂浓度相乘求 $J$，与 $K_{sp}^\\ominus$ 比较（如 $[\\text{Cu(NH}_3)_4]^{2+}$ 加 $\\text{NaOH}$ 不沉淀，加 $\\text{Na}_2\\text{S}$ 生成 $\\text{CuS}$ 沉淀）。",
+        "【计算恰好溶解沉淀所需配体浓度】写出配位溶解方程式并算出 $K^\\ominus = K_{sp}^\\ominus K_{\\text{稳}}^\\ominus$，列平衡式解出平衡配体浓度 $x$，最后加上成配消耗量 $n c_{\\text{沉淀}}$ 得初始配体浓度！"
+      ],
+      "pitfalls": [
+        "【配位溶解忘记加配位消耗量】如 $1.0\\ \\text{L}$ 溶液溶解 $0.10\\ \\text{mol}\\ \\text{AgCl}$：平衡 $[\\text{NH}_3] = 2.2\\ \\text{mol}\\cdot\\text{L}^{-1}$，初始氨水浓度必须是 $2.2 + 2 \\times 0.10 = 2.4\\ \\text{mol}\\cdot\\text{L}^{-1}$！",
+        "【沉淀转化与配离子转化分子分母记混】沉淀转化是 $K_{sp,\\text{前}} / K_{sp,\\text{后}}$（越小越易生成，在分母）；配离子转化是 $K_{\\text{稳,后}} / K_{\\text{稳,前}}$（越大越易生成，在分子）。",
+        "【银盐与配合物转化链】牢记溶解度/稳定度次序：$\\text{AgCl} \\xrightarrow{\\text{NH}_3} [\\text{Ag(NH}_3)_2]^+ \\xrightarrow{\\text{Br}^-} \\text{AgBr} \\xrightarrow{\\text{S}_2\\text{O}_3^{2-}} [\\text{Ag(S}_2\\text{O}_3)_2]^{3-} \\xrightarrow{\\text{I}^-} \\text{AgI} \\xrightarrow{\\text{CN}^-} [\\text{Ag(CN)}_2]^- \\xrightarrow{\\text{S}^{2-}} \\text{Ag}_2\\text{S}$。"
+      ]
+    }
+  ]
+}

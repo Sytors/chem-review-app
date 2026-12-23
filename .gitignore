@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+
+# Private raw courseware & extracted lecture texts (NEVER commit to public GitHub)
+_extracted_txt/
+*.pdf
+*.ppt
+*.pptx
+*.doc
+*.docx
+
+# Local preprocessing scripts (contain local Windows paths)
+scripts/
+
+# Local editor & OS artifacts
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+*.tsbuildinfo

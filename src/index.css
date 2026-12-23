@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #060b16;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.4);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.45);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.7);
+}
+
+/* KaTeX dark mode fine tuning */
+.katex {
+  font-size: 1.04em;
+  color: inherit;
+}
+.katex-display {
+  margin: 0.45em 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 0;
+}
+
+/* Cross-link animated dash flow */
+@keyframes synapseFlow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+.synapse-active {
+  animation: synapseFlow 1.2s linear infinite;
+}
+
+/* Cloze blank styling */
+.cloze-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 6px;
+  margin: 0 2px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 160ms ease;
+  vertical-align: baseline;
+}
+.cloze-hidden {
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px dashed rgba(56, 189, 248, 0.55);
+  color: transparent;
+  user-select: none;
+}
+.cloze-hidden > * {
+  opacity: 0;
+  filter: blur(6px);
+  transition: opacity 150ms ease, filter 150ms ease;
+}
+.cloze-hidden:hover {
+  background: rgba(56, 189, 248, 0.28);
+  border-color: rgba(56, 189, 248, 0.9);
+}
+.cloze-revealed {
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  color: #a7f3d0;
+}
+.cloze-highlight {
+  color: #7dd3fc;
+  font-weight: 600;
+}

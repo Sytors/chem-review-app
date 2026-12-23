@@ -1,0 +1,250 @@
+{
+  "partId": "part4_elements",
+  "branch": "🟢 元素化学精简版",
+  "studyOrder": 4,
+  "chapters": [
+    "第9章 s区元素（碱金属与碱土金属）",
+    "第10章 d区元素（铬、锰、铁钴镍）",
+    "第12~13章 p区元素精简版（硼、锡铅、砷锑铋）"
+  ],
+  "nodes": [
+    {
+      "id": "ch9-alkali-alkaline-oxides-roh",
+      "title": "碱金属与碱土金属单质、氧化物及 R-OH 规则",
+      "chapter": "第9章 s区元素（碱金属与碱土金属）",
+      "branch": "🟢 元素化学精简版",
+      "studyOrder": 4,
+      "tags": ["核心概念", "反常特例", "易错排雷"],
+      "summary": "IA、IIA 族单质从上到下半径增大、电离能减小、金属性与还原性增强，同周期 IA 强于 IIA。空气中燃烧产物因阳离子半径不同而异：$\\text{Li}$ 及所有碱土金属生成{{正常氧化物}}（$\\text{Li}_2\\text{O}, \\text{MO}$），$\\text{Na}$ 生成{{过氧化物}} $\\text{Na}_2\\text{O}_2$，$\\text{K, Rb, Cs}$ 生成{{超氧化物}} $\\text{MO}_2$。含氧酸与氢氧化物的酸碱性由{{R-OH 规则}}（离子势 $\\phi = Z/r$）判定：$\\sqrt{\\phi} < 0.22$ 呈碱性，$0.22 \\sim 0.32$ 呈{{两性}}（如 $\\text{Be(OH)}_2$），$> 0.32$ 呈酸性。",
+      "formulas": [
+        {
+          "expr": "$\\phi = \\frac{Z}{r}\\quad (\\text{半定量判据：}\\sqrt{\\phi}<0.22\\text{ 碱},\\ 0.22\\sim 0.32\\text{ 两性},\\ >0.32\\text{ 酸})$",
+          "note": "离子势公式（半径 $r$ 单位为 $\\text{pm}$）；$\\phi$ 越大，酸性越强、碱性越弱（同周期从左到右、同元素高价态酸性增强）"
+        },
+        {
+          "expr": "$2\\text{Na}_2\\text{O}_2 + 2\\text{CO}_2 = 2\\text{Na}_2\\text{CO}_3 + \\text{O}_2,\\quad 4\\text{KO}_2 + 2\\text{CO}_2 = 2\\text{K}_2\\text{CO}_3 + 3\\text{O}_2$",
+          "note": "过氧化钠（淡黄色）与超氧化钾（黄色至橙色）作供氧剂和 $\\text{CO}_2$ 吸收剂的核心反应"
+        }
+      ],
+      "table": {
+        "headers": ["s区重要化合物类型", "代表物质与颜色", "关键性质与反应"],
+        "rows": [
+          ["离子型氢化物", "$\\text{NaH},\\ \\text{CaH}_2$（$\\text{Be, Mg}$ 呈过渡共价性）", "强还原剂 $E^\\ominus(\\text{H}_2/\\text{H}^-)=-2.25\\ \\text{V}$；遇水剧烈产 $\\text{H}_2$：$\\text{NaH}+\\text{H}_2\\text{O}=\\text{NaOH}+\\text{H}_2\\uparrow$"],
+          ["过氧化物", "$\\text{Na}_2\\text{O}_2$（淡黄）、$\\text{BaO}_2$（白/灰白）", "强碱性、强氧化性（可将 $\\text{Cr}_2\\text{O}_3\\to\\text{CrO}_4^{2-}$、$\\text{MnO}_2\\to\\text{MnO}_4^{2-}$）；冷稀酸制 $\\text{H}_2\\text{O}_2$"],
+          ["超氧化物与臭氧化物", "$\\text{KO}_2$、$\\text{KO}_3$", "$\\text{KO}_2$ 与水反应同时产 $\\text{O}_2$ 和 $\\text{H}_2\\text{O}_2$；$\\text{KO}_3$ 易分解为 $\\text{KO}_2 + \\text{O}_2$"],
+          ["氢氧化物酸碱性", "$\\text{Be(OH)}_2$ 两性；$\\text{LiOH},\\ \\text{Mg(OH)}_2$ 中强碱", "其余 s 区氢氧化物均为强碱，同族从上到下碱性增强"]
+        ]
+      },
+      "pitfalls": [
+        "【金属保存与制备方法】$\\text{Na, K}$ 保存在煤油中，但 $\\text{Li}$ 密度比煤油还小，必须保存在**液体石蜡**或固体石蜡中；工业制 $\\text{K}$ 用热还原法 $\\text{KCl(l)} + \\text{Na(g)} \\rightleftharpoons \\text{NaCl(l)} + \\text{K(g)}$（利用钾易挥发使平衡移动）。",
+        "【$\\text{Be(OH)}_2$ 错当强碱】因 $\\text{Be}^{2+}$ 半径极小（$31\\ \\text{pm}$）、$\\sqrt{\\phi} = 0.25$，$\\text{Be(OH)}_2$ 显**两性**，溶于强碱生成 $[\\text{Be(OH)}_4]^{2-}$。",
+        "【熔融 $\\text{Na}_2\\text{O}_2$ 容器选错】$\\text{Na}_2\\text{O}_2$ 呈强碱性，熔融时严禁使用瓷坩埚或石英坩埚（会与 $\\text{SiO}_2$ 反应）。"
+      ]
+    },
+    {
+      "id": "ch9-s-block-salts-diagonal",
+      "title": "s区重要盐类、热稳定性与对角线规则",
+      "chapter": "第9章 s区元素（碱金属与碱土金属）",
+      "branch": "🟢 元素化学精简版",
+      "studyOrder": 4,
+      "tags": ["核心概念", "反常特例", "易错排雷"],
+      "summary": "碱金属盐大多易溶（少数难溶如 $\\text{NaH}_2\\text{SbO}_4, \\text{NaBiO}_3, \\text{KClO}_4$），碳酸盐除 $\\text{Li}_2\\text{CO}_3$ 外受热熔化不分解；碱土金属的碳酸盐、硫酸盐、铬酸盐多难溶（$\\text{Ca}\\to\\text{Sr}\\to\\text{Ba}$ 溶解度降低，可用 $\\text{CrO}_4^{2-}$ 分离 $\\text{Ba}^{2+}$ 与 $\\text{Sr}^{2+}$），且碳酸盐受热均分解，热稳定性随阳离子半径增大（极化力减弱）而{{升高}}（$\\text{MgCO}_3 < \\text{CaCO}_3 < \\text{SrCO}_3 < \\text{BaCO}_3$）。由于离子势相近，周期表中呈左上—右下关系的 {{$\\text{Li}$ 与 $\\text{Mg}$}}、$\\text{Be}$ 与 $\\text{Al}$、$\\text{B}$ 与 $\\text{Si}$ 性质相似，称为{{对角线规则}}。",
+      "table": {
+        "headers": ["对比项目", "锂（及镁：对角线相似）", "其他碱金属（如钠、钾）"],
+        "rows": [
+          ["空气燃烧产物", "正常氧化物 $\\text{Li}_2\\text{O}$（$\\text{MgO}$）", "过氧化物 $\\text{Na}_2\\text{O}_2$ / 超氧化物 $\\text{KO}_2$"],
+          ["氢氧化物碱性与热稳定性", "中强碱、溶解度小，受热分解为氧化物", "强碱、易溶，高温熔化挥发不分解"],
+          ["碳酸盐热稳定性与溶解度", "难溶，受热分解为氧化物 + $\\text{CO}_2$", "易溶，受热熔化不分解"],
+          ["硝酸盐热分解产物", "分解为氧化物 + $\\text{NO}_2\\uparrow + \\text{O}_2\\uparrow$", "分解为亚硝酸盐 $\\text{MNO}_2$ + $\\text{O}_2\\uparrow$"],
+          ["氟化物/磷酸盐溶解度", "难溶于水（$\\text{LiF}, \\text{MgF}_2$）", "易溶于水"]
+        ]
+      },
+      "pitfalls": [
+        "【无水 $\\text{CaCl}_2$ 干燥 $\\text{NH}_3$】无水氯化钙虽是常用干燥剂，但**不能**干燥氨气，因为会生成配合物 $\\text{CaCl}_2 \\cdot 6\\text{NH}_3$。",
+        "【制碱法对比】索尔维法（氨碱法）食盐利用率仅 $70\\%$ 且副产大量 $\\text{CaCl}_2$；侯氏联合制碱法利用率达 $96\\%$ 且副产 $\\text{NH}_4\\text{Cl}$ 作化肥。",
+        "【硫酸盐重要俗名与性质】芒硝 $\\text{Na}_2\\text{SO}_4\\cdot 10\\text{H}_2\\text{O}$（$32.4^\\circ\\text{C}$ 以上析无水盐）；石膏 $\\text{CaSO}_4\\cdot 2\\text{H}_2\\text{O}$ 加热 $120^\\circ\\text{C}$ 得烧石膏 $\\text{CaSO}_4\\cdot\\frac{1}{2}\\text{H}_2\\text{O}$；重晶石 $\\text{BaSO}_4$ 是唯一无毒钡盐（用作胃肠 X 射线钡餐），工业用碳高温还原成 $\\text{BaS}$ 再制其他钡盐。"
+      ]
+    },
+    {
+      "id": "ch10-chromium-chemistry",
+      "title": "铬的化合物：Cr(III)/Cr(VI) 酸碱与氧化还原转化",
+      "chapter": "第10章 d区元素（铬、锰、铁钴镍）",
+      "branch": "🟢 元素化学精简版",
+      "studyOrder": 4,
+      "tags": ["高频计算", "解题套路", "易错排雷"],
+      "summary": "铬（$3d^5 4s^1$）常见氧化态为 $+3$ 和 $+6$。$\\text{Cr(OH)}_3$（灰蓝）和 $\\text{Cr}_2\\text{O}_3$（铬绿）均显{{两性}}，溶于酸得 $\\text{Cr}^{3+}$（紫色/绿色），溶于过量碱得亮绿色 $[\\text{Cr(OH)}_4]^-$（或 $\\text{CrO}_2^-$）。$\\text{Cr(VI)}$ 在溶液中存在酸碱转化平衡 {{$2\\text{CrO}_4^{2-}\\text{(黄)} + 2\\text{H}^+ \\rightleftharpoons \\text{Cr}_2\\text{O}_7^{2-}\\text{(橙红)} + \\text{H}_2\\text{O}$}}（$K^\\ominus = 1.2\\times 10^{14}$）。氧化还原规律：{{酸性}}中 $\\text{Cr}_2\\text{O}_7^{2-}$ 是强氧化剂，而 $\\text{Cr}^{3+}$ 还原性弱；{{碱性}}中 $\\text{CrO}_4^{2-}$ 基本无氧化性，而 $\\text{CrO}_2^-$ 还原性较强，易被 $\\text{H}_2\\text{O}_2$、$\\text{Cl}_2$ 氧化为黄色 $\\text{CrO}_4^{2-}$。",
+      "formulas": [
+        {
+          "expr": "$2\\text{CrO}_4^{2-}\\text{(黄)} + 2\\text{H}^+ \\rightleftharpoons \\text{Cr}_2\\text{O}_7^{2-}\\text{(橙红)} + \\text{H}_2\\text{O}$",
+          "note": "酸化必须用稀 $\\text{H}_2\\text{SO}_4$，**不能用浓盐酸**（会被 $\\text{Cr}_2\\text{O}_7^{2-}$ 氧化产生 $\\text{Cl}_2$）"
+        },
+        {
+          "expr": "$2\\text{NaCrO}_2 + 3\\text{H}_2\\text{O}_2 + 2\\text{NaOH} \\to 2\\text{Na}_2\\text{CrO}_4\\text{(黄)} + 4\\text{H}_2\\text{O}$",
+          "note": "碱性介质中检验 $\\text{Cr(III)}$ 的特征反应（亮绿色变黄色）"
+        },
+        {
+          "expr": "$\\text{Cr}_2\\text{O}_7^{2-} + 4\\text{H}_2\\text{O}_2 + 2\\text{H}^+ \\to 2\\text{CrO}_5\\text{(深蓝)} + 5\\text{H}_2\\text{O}$",
+          "note": "酸性低温乙醚/戊醇萃取层显深蓝色，是鉴定 $\\text{Cr(VI)}$ 的特征反应（$\\text{CrO}_5$ 不稳定，很快分解为 $\\text{Cr}^{3+} + \\text{O}_2$）"
+        }
+      ],
+      "pitfalls": [
+        "【向 $\\text{K}_2\\text{Cr}_2\\text{O}_7$ 中加 $\\text{Ba}^{2+}/\\text{Pb}^{2+}/\\text{Ag}^+$ 生成的沉淀】无论是铬酸盐还是重铬酸盐溶液，加入 $\\text{Ba}^{2+}, \\text{Pb}^{2+}, \\text{Ag}^+$ 生成的**全部是铬酸盐沉淀**（$\\text{BaCrO}_4$ 柠檬黄、$\\text{PbCrO}_4$ 黄、$\\text{Ag}_2\\text{CrO}_4$ 砖红），而非重铬酸盐沉淀！",
+        "【酸性氧化 $\\text{Cr}^{3+}$ 需要极强氧化剂】碱性中 $\\text{H}_2\\text{O}_2$ 即可氧化 $\\text{CrO}_2^-$，但酸性中氧化 $\\text{Cr}^{3+}$ 为 $\\text{Cr}_2\\text{O}_7^{2-}$ 必须用 $\\text{PbO}_2$、$\\text{K}_2\\text{S}_2\\text{O}_8$（$\\text{Ag}^+$ 催化）或 $\\text{KMnO}_4$。",
+        "【$\\text{CrCl}_3\\cdot 6\\text{H}_2\\text{O}$ 水合异构体】三种异构体：$[\\text{Cr(H}_2\\text{O)}_6]\\text{Cl}_3$（紫）、$[\\text{Cr(H}_2\\text{O)}_5\\text{Cl}]\\text{Cl}_2\\cdot\\text{H}_2\\text{O}$（蓝绿）、$[\\text{Cr(H}_2\\text{O)}_4\\text{Cl}_2]\\text{Cl}\\cdot 2\\text{H}_2\\text{O}$（绿），外界 $\\text{Cl}^-$ 数目不同可由 $\\text{AgNO}_3$ 沉淀量区分。"
+      ]
+    },
+    {
+      "id": "ch10-manganese-chemistry",
+      "title": "锰的化合物：价态转化与介质效应",
+      "chapter": "第10章 d区元素（铬、锰、铁钴镍）",
+      "branch": "🟢 元素化学精简版",
+      "studyOrder": 4,
+      "tags": ["高频计算", "解题套路", "易错排雷"],
+      "summary": "锰（$3d^5 4s^2$）常见氧化态为 $+2$（$\\text{Mn}^{2+}$ 肉色）、$+4$（$\\text{MnO}_2$ 棕黑）、$+6$（$\\text{MnO}_4^{2-}$ 暗绿）、$+7$（$\\text{MnO}_4^-$ 紫红）。$\\text{Mn}^{2+}$ 在酸性中稳定，强氧化剂（$\\text{NaBiO}_3, \\text{PbO}_2, \\text{S}_2\\text{O}_8^{2-}$）可将其氧化为紫红色 $\\text{MnO}_4^-$（检验 $\\text{Mn}^{2+}$）；$\\text{MnO}_2$ 在酸性中显强氧化性（与浓盐酸制 $\\text{Cl}_2$），在碱性中显还原性（被 $\\text{O}_2$ 或 $\\text{KClO}_3$ 氧化为 $\\text{K}_2\\text{MnO}_4$）。$\\text{MnO}_4^{2-}$ 仅在强碱（$\\text{pH} > 13.5$）稳定，酸性或中性（通 $\\text{CO}_2$）均{{自发歧化}}。$\\text{MnO}_4^-$ 还原产物严格取决于{{溶液介质}}。",
+      "formulas": [
+        {
+          "expr": "$2\\text{Mn}^{2+} + 5\\text{NaBiO}_3(\\text{s}) + 14\\text{H}^+ \\to 2\\text{MnO}_4^-(\\text{紫红}) + 5\\text{Bi}^{3+} + 5\\text{Na}^+ + 7\\text{H}_2\\text{O}$",
+          "note": "室温酸性条件下检验微量 $\\text{Mn}^{2+}$ 最灵敏的特征反应"
+        },
+        {
+          "expr": "$3\\text{MnO}_4^{2-} + 4\\text{H}^+ \\to 2\\text{MnO}_4^- + \\text{MnO}_2\\downarrow + 2\\text{H}_2\\text{O}$",
+          "note": "$\\text{K}_2\\text{MnO}_4$ 歧化法制备 $\\text{KMnO}_4$（工业常通 $\\text{CO}_2$ 酸化，或直接用 $\\text{Cl}_2$ 氧化/电解提高产率）"
+        }
+      ],
+      "table": {
+        "headers": ["$\\text{MnO}_4^-$ 反应介质", "还原产物与现象", "代表反应（与 $\\text{SO}_3^{2-}$ 反应）"],
+        "rows": [
+          ["酸性介质", "$\\text{Mn}^{2+}$（近无色/肉色，得 5e）", "$2\\text{MnO}_4^- + 5\\text{SO}_3^{2-} + 6\\text{H}^+ \\to 2\\text{Mn}^{2+} + 5\\text{SO}_4^{2-} + 3\\text{H}_2\\text{O}$"],
+          ["中性/弱碱介质", "$\\text{MnO}_2\\downarrow$（棕褐色沉淀，得 3e）", "$2\\text{MnO}_4^- + 3\\text{SO}_3^{2-} + \\text{H}_2\\text{O} \\to 2\\text{MnO}_2\\downarrow + 3\\text{SO}_4^{2-} + 2\\text{OH}^-$"],
+          ["强碱性介质", "$\\text{MnO}_4^{2-}$（暗绿色溶液，得 1e）", "$2\\text{MnO}_4^- + \\text{SO}_3^{2-} + 2\\text{OH}^- \\to 2\\text{MnO}_4^{2-} + \\text{SO}_4^{2-} + \\text{H}_2\\text{O}$"]
+        ]
+      },
+      "pitfalls": [
+        "【$\\text{KMnO}_4$ 酸化不能用浓盐酸】酸化 $\\text{KMnO}_4$ 须用稀 $\\text{H}_2\\text{SO}_4$，不能用盐酸（$\\text{Cl}^-$ 会被氧化成 $\\text{Cl}_2$）或硝酸（硝酸自身有氧化性）；且 $\\text{KMnO}_4$ 见光易分解，须避光存于棕色瓶。",
+        "【$\\text{Mn}^{2+}$ 加氨水/强碱的变色】白色 $\\text{Mn(OH)}_2$ 沉淀在碱性中还原性强，露置空气迅速被 $\\text{O}_2$ 氧化为棕褐色 $\\text{MnO(OH)}_2$（进而脱水成黑褐色 $\\text{MnO}_2\\cdot x\\text{H}_2\\text{O}$）。",
+        "【$\\text{MnO}_4^-$ 过量时的归中反应】酸性中 $\\text{MnO}_4^-$ 过量会与生成的 $\\text{Mn}^{2+}$ 发生归中反应：$2\\text{MnO}_4^- + 3\\text{Mn}^{2+} + 2\\text{H}_2\\text{O} = 5\\text{MnO}_2\\downarrow + 4\\text{H}^+$。"
+      ]
+    },
+    {
+      "id": "ch10-iron-cobalt-nickel-redox",
+      "title": "铁、钴、镍氧化物/氢氧化物与氧化还原规律",
+      "chapter": "第10章 d区元素（铬、锰、铁钴镍）",
+      "branch": "🟢 元素化学精简版",
+      "studyOrder": 4,
+      "tags": ["核心概念", "反常特例", "易错排雷"],
+      "summary": "铁系元素（$3d^{6\\sim 8}4s^2$）共有 $+2, +3$ 氧化态，铁还可形成 $+6$ 价高铁酸钾 $\\text{K}_2\\text{FeO}_4$。从 $\\text{Fe} \\to \\text{Co} \\to \\text{Ni}$，低价氢氧化物还原性依次{{减弱}}（$\\text{Fe(OH)}_2$ 极易被空气氧化、$\\text{Co(OH)}_2$ 较慢、$\\text{Ni(OH)}_2$ 空气中稳定），高价氧化物/氢氧化物氧化性依次{{增强}}（$\\text{Co(OH)}_3, \\text{Ni(OH)}_3, \\text{Co}_2\\text{O}_3, \\text{Ni}_2\\text{O}_3$ 与盐酸反应均放出 $\\text{Cl}_2$，与硫酸放出 $\\text{O}_2$）。$\\text{Fe}^{3+}$ 因 $3d^5$ 半满较稳定但易水解（可作净水剂），$\\text{Fe}_3\\text{O}_4$ 实为混合氧化物 $\\text{Fe}^{\\text{II}}(\\text{Fe}^{\\text{III}}\\text{O}_2)_2$。",
+      "table": {
+        "headers": ["物种", "铁 Fe", "钴 Co", "镍 Ni"],
+        "rows": [
+          ["$\\text{M}^{2+}$ 水溶液颜色", "浅绿色", "粉红色", "绿色"],
+          ["$\\text{M(OH)}_2$ 颜色与还原性", "白色（极易氧化成棕红 $\\text{Fe(OH)}_3$）", "粉红色（慢氧化成棕 $\\text{Co(OH)}_3$）", "浅绿色（空气中稳定，需 $\\text{Cl}_2/\\text{Br}_2$ 氧化）"],
+          ["$E_B^\\ominus(\\text{M(III)/M(II)})$", "$-0.56\\ \\text{V}$", "$+0.17\\ \\text{V}$", "$+0.49\\ \\text{V}$（$\\text{NiO}_2/\\text{Ni(OH)}_2$）"],
+          ["$\\text{M(OH)}_3$ 颜色与酸反应", "棕红色（略显两性偏碱，溶于 HCl 得 $\\text{FeCl}_3$）", "棕色（强氧化剂，与 HCl 产 $\\text{Cl}_2$）", "黑色（更强氧化剂，与 HCl 产 $\\text{Cl}_2$）"]
+        ]
+      },
+      "pitfalls": [
+        "【$\\text{Fe}^{2+}$ 溶液配制与保存】为防 $\\text{Fe}^{2+}$ 水解与被空气氧化，必须**加酸酸化**并**放入几颗铁钉**（$2\\text{Fe}^{3+}+\\text{Fe}=3\\text{Fe}^{2+}$）；分析化学标定常改用更稳定的复盐摩尔盐 $(\\text{NH}_4)_2\\text{SO}_4\\cdot\\text{FeSO}_4\\cdot 6\\text{H}_2\\text{O}$。",
+        "【$\\text{CoCl}_2\\cdot x\\text{H}_2\\text{O}$ 变色硅胶原理】失水变色：$\\text{CoCl}_2\\cdot 6\\text{H}_2\\text{O}$（粉红）$\\to 2\\text{H}_2\\text{O}$（紫红）$\\to \\text{H}_2\\text{O}$（蓝紫）$\\to$ 无水 $\\text{CoCl}_2$（蓝），用于指示干燥剂吸水情况。",
+        "【高铁酸钾 $\\text{K}_2\\text{FeO}_4$ 制备与用途】酸性中 $\\text{Fe}^{3+}$ 极难被氧化，须在**强碱性**下用 $\\text{NaClO}$ 氧化 $\\text{Fe(OH)}_3$ 制得；其遇水分解 $4\\text{K}_2\\text{FeO}_4 + 10\\text{H}_2\\text{O} \\to 4\\text{Fe(OH)}_3\\downarrow + 3\\text{O}_2\\uparrow + 8\\text{KOH}$，兼具强氧化杀菌与胶体净水双重功能。"
+      ]
+    },
+    {
+      "id": "ch10-fe-co-ni-complexes",
+      "title": "铁、钴、镍配合物与特征离子鉴定",
+      "chapter": "第10章 d区元素（铬、锰、铁钴镍）",
+      "branch": "🟢 元素化学精简版",
+      "studyOrder": 4,
+      "tags": ["核心概念", "反常特例", "易错排雷"],
+      "summary": "形成配合物可剧烈改变铁系离子的电极电势与稳定性：自由离子 $\\text{Co}^{3+}$ 是极强氧化剂（$E^\\ominus=1.92\\ \\text{V}$），但氨配位后 $[\\text{Co(NH}_3)_6]^{3+}$（$d^2sp^3$ 内轨）远比 $[\\text{Co(NH}_3)_6]^{2+}$（$sp^3d^2$ 外轨）稳定，$E^\\ominus$ 骤降至 $0.11\\ \\text{V}$，空气即可氧化 $[\\text{Co(NH}_3)_6]^{2+}$；氰配位时 $[\\text{Co(CN)}_6]^{4-}$（$d^2sp^3$ 内轨，有 1 个电子被激发至高能 $5s$ 轨道）$E^\\ominus = -0.83\\ \\text{V}$，还原性强到可{{还原水放出 $\\text{H}_2$}}。",
+      "table": {
+        "headers": ["待检离子", "鉴定试剂", "产物与特征现象"],
+        "rows": [
+          ["$\\text{Fe}^{3+}$", "$\\text{KSCN}$（或 $\\text{NH}_4\\text{SCN}$）", "$[\\text{Fe(NCS)}_n]^{3-n}$ **血红色**溶液（加 $\\text{F}^-$ 生成无色 $[\\text{FeF}_6]^{3-}$ 掩蔽褪色）"],
+          ["$\\text{Fe}^{3+}$", "黄血盐 $\\text{K}_4[\\text{Fe(CN)}_6]$", "普鲁士蓝沉淀 $\\text{K}[\\text{Fe}^{\\text{II}}(\\text{CN})_6\\text{Fe}^{\\text{III}}]\\downarrow$"],
+          ["$\\text{Fe}^{2+}$", "赤血盐 $\\text{K}_3[\\text{Fe(CN)}_6]$", "滕氏蓝沉淀 $\\text{K}[\\text{Fe}^{\\text{III}}(\\text{CN})_6\\text{Fe}^{\\text{II}}]\\downarrow$（实质与普鲁士蓝为同一物质）"],
+          ["$\\text{Co}^{2+}$", "过量 $\\text{SCN}^-$（戊醇/丙酮中）", "$[\\text{Co(NCS)}_4]^{2-}$ **蓝色**（水溶液中易解离，有机相中稳定）"]
+        ]
+      },
+      "pitfalls": [
+        "【黄血盐与赤血盐毒性误判】虽然热力学上 $[\\text{Fe(CN)}_6]^{3-}$ 比 $[\\text{Fe(CN)}_6]^{4-}$ 更稳定（$K_{\\text{不稳}}$ 更小），但动力学上**赤血盐**解离速率更快且易水解释放 $\\text{HCN}$，因此赤血盐毒性远大于黄血盐。",
+        "【$\\text{Fe}^{2+}/\\text{Fe}^{3+}$ 水溶液加氨水不生成氨配合物】因铁离子极易水解，水溶液中加氨水只生成 $\\text{Fe(OH)}_2$ / $\\text{Fe(OH)}_3$ 沉淀；而 $\\text{Co}^{2+}, \\text{Ni}^{2+}$ 加过量氨水可生成 $[\\text{Co(NH}_3)_6]^{2+}$（棕黄）和 $[\\text{Ni(NH}_3)_6]^{2+}$（蓝）。",
+        "【$\\text{CoS}, \\text{NiS}$ 溶解性反常】刚沉淀的 $\\text{CoS}, \\text{NiS}$ 易溶于稀酸，静置发生晶型转变后不再溶于稀盐酸，只能溶于硝酸或王水。"
+      ]
+    },
+    {
+      "id": "ch12-boron-chemistry",
+      "title": "硼的缺电子成键、乙硼烷、硼酸与硼砂",
+      "chapter": "第12~13章 p区元素精简版（硼、锡铅、砷锑铋）",
+      "branch": "🟢 元素化学精简版",
+      "studyOrder": 4,
+      "tags": ["核心概念", "反常特例", "易错排雷"],
+      "summary": "硼电负性 $2.0$、半径小，所有硼化合物均为{{共价化合物}}；因价电子数（3）小于价层轨道数（4），硼是典型的{{缺电子原子}}，易形成双聚物与配位加合物（如 $\\text{BF}_3 + \\text{HF} = \\text{HBF}_4$）。最简单硼烷为乙硼烷 $\\text{B}_2\\text{H}_6$（无 $\\text{BH}_3$），分子中含 4 个共面 $\\text{B-H}$ $\\sigma$ 键和 2 个上下对称的{{三中心二电子氢桥键}}（$3c\\text{-}2e$）。硼酸 $\\text{H}_3\\text{BO}_3$ 为层状晶体（层内 $sp^2$ 杂化与氢键，层间范德华力，可作润滑剂），是极弱的{{一元 Lewis 酸}}（非三元质子酸！）。",
+      "formulas": [
+        {
+          "expr": "$\\text{B(OH)}_3 + \\text{H}_2\\text{O} \\rightleftharpoons [\\text{B(OH)}_4]^- + \\text{H}^+\\quad (K_a^\\ominus = 5.8\\times 10^{-10})$",
+          "note": "硼酸靠缺电子 B 结合水中的 $\\text{OH}^-$ 释放出 1 个 $\\text{H}^+$；加入甘油/甘露醇等多元醇形成稳定螯合物，酸性显著增强以便中和滴定"
+        },
+        {
+          "expr": "$\\text{B}_4\\text{O}_7^{2-} + 7\\text{H}_2\\text{O} \\rightleftharpoons 2\\text{H}_3\\text{BO}_3 + 2[\\text{B(OH)}_4]^-$",
+          "note": "硼砂 $\\text{Na}_2\\text{B}_4\\text{O}_7\\cdot 10\\text{H}_2\\text{O}$ 水解恰好形成 $1:1$ 的 $\\text{H}_3\\text{BO}_3 / [\\text{B(OH)}_4]^-$ 标准缓冲溶液（$20^\\circ\\text{C}\\ \\text{pH}=9.24$）"
+        }
+      ],
+      "pitfalls": [
+        "【误以为硼酸是三元酸】$\\text{H}_3\\text{BO}_3$ 与 $\\text{NaOH}$ 反应只能消耗 1 个 $\\text{OH}^-$ 生成 $\\text{Na[B(OH)}_4]$，绝不是三元质子酸！",
+        "【硼酸逐步脱水产物】$100^\\circ\\text{C}\\ \\text{H}_3\\text{BO}_3 \\to \\text{HBO}_2$（偏硼酸）$\\xrightarrow{140\\sim 160^\\circ\\text{C}} \\text{H}_2\\text{B}_4\\text{O}_7$（四硼酸）$\\xrightarrow{500^\\circ\\text{C}} \\text{B}_2\\text{O}_3$。",
+        "【硼砂珠试验与卤化硼水解】熔融硼砂（$\\text{B}_2\\text{O}_3\\cdot 2\\text{NaBO}_2$）溶解金属氧化物显特征色（如 $\\text{CoO}$ 呈宝蓝色、$\\text{NiO}$ 淡红色）；卤化硼 $\\text{BX}_3$ 水解生成两种酸（$\\text{H}_3\\text{BO}_3 + 3\\text{HX}$），但仅 $\\text{BF}_3$ 能继续与 $\\text{HF}$ 加合生成 $\\text{HBF}_4$。"
+      ]
+    },
+    {
+      "id": "ch12-tin-lead-chemistry",
+      "title": "锡与铅的惰性电子对效应、两性与特征反应",
+      "chapter": "第12~13章 p区元素精简版（硼、锡铅、砷锑铋）",
+      "branch": "🟢 元素化学精简版",
+      "studyOrder": 4,
+      "tags": ["核心概念", "反常特例", "易错排雷"],
+      "summary": "由于第六周期 {{惰性电子对效应}}（$6s^2$ 难失去），锡易稳定在高价态 {{$\\text{Sn(IV)}$}}（故 $\\text{Sn(II)}$ 是强还原剂），而铅易稳定在低价态 {{$\\text{Pb(II)}$}}（故 $\\text{Pb(IV)}$ 如 $\\text{PbO}_2$ 是强氧化剂）。锡和铅的氧化物与氢氧化物均显{{两性}}（酸性：$\\text{SnO}_2 > \\text{PbO}_2$，碱性：$\\text{PbO} > \\text{SnO}$）。大多数铅盐难溶且具特征颜色（$\\text{PbCl}_2$ 白、$\\text{PbI}_2$ 金黄、$\\text{PbCrO}_4$ 铬黄、$\\text{PbS}$ 黑），且常可通过形成配合物（如 $[\\text{PbCl}_4]^{2-}, [\\text{PbI}_4]^{2-}$）溶解。",
+      "formulas": [
+        {
+          "expr": "$\\text{SnCl}_2 + 2\\text{HgCl}_2 \\to \\text{SnCl}_4 + \\text{Hg}_2\\text{Cl}_2\\downarrow\\text{(白)},\\quad \\text{SnCl}_2 + \\text{Hg}_2\\text{Cl}_2 \\to \\text{SnCl}_4 + 2\\text{Hg}\\downarrow\\text{(黑)}$",
+          "note": "检验 $\\text{Sn}^{2+}$ 的特征反应（先白后黑）；碱性下 $\\text{Na}_2[\\text{Sn(OH)}_4]$ 还原 $\\text{Bi(OH)}_3$ 得黑色 $\\text{Bi}\\downarrow$ 用于检验 $\\text{Bi}^{3+}$"
+        },
+        {
+          "expr": "$2\\text{Mn}^{2+} + 5\\text{PbO}_2 + 4\\text{H}^+ \\to 2\\text{MnO}_4^- + 5\\text{Pb}^{2+} + 2\\text{H}_2\\text{O}$",
+          "note": "$\\text{PbO}_2$（棕黑）强氧化性体现；$\\text{PbO}_2$ 与浓盐酸反应得 $\\text{PbCl}_2 + \\text{Cl}_2\\uparrow$"
+        },
+        {
+          "expr": "$\\text{SnS}_2 + (\\text{NH}_4)_2\\text{S} \\to (\\text{NH}_4)_2\\text{SnS}_3,\\quad \\text{SnS} + \\text{S}_2^{2-} \\to \\text{SnS}_3^{2-}$",
+          "note": "$\\text{SnS}_2$（黄，两性）溶于 $\\text{Na}_2\\text{S}$；$\\text{SnS}$（棕，碱性）不溶于 $(\\text{NH}_4)_2\\text{S}$，须用多硫化铵先氧化再溶解！"
+        }
+      ],
+      "pitfalls": [
+        "【$\\text{SnCl}_2$ 溶液的配制】$\\text{SnCl}_2$ 既易水解生成白色 $\\text{Sn(OH)Cl}\\downarrow$ 又易被空气氧化为 $\\text{Sn}^{4+}$，配制时必须**溶于浓盐酸**（抑水解）并**加金属锡粒**（防氧化）。",
+        "【$\\text{PbS}$ 修复油画与不存在 $\\text{PbS}_2$】因 $\\text{Pb(IV)}$ 氧化性极强不能生成 $\\text{PbS}_2$；油画上发黑的 $\\text{PbS}$ 可用 $\\text{H}_2\\text{O}_2$ 氧化为白色 $\\text{PbSO}_4$ 翻新；$\\text{PbSO}_4$ 溶于饱和 $\\text{NH}_4\\text{Ac}$ 生成弱电解质 $\\text{Pb(Ac)}_2$（铅糖）。",
+        "【$\\alpha$-锡酸与 $\\beta$-锡酸】新制 $\\alpha\\text{-H}_2\\text{SnO}_3$ 两性易溶于酸碱，久置或浓硝酸氧化锡所得 $\\beta\\text{-H}_2\\text{SnO}_3$ 既不溶于酸也不溶于碱；铅丹 $\\text{Pb}_3\\text{O}_4$ 为 $2\\text{PbO}\\cdot\\text{PbO}_2$。"
+      ]
+    },
+    {
+      "id": "ch13-as-sb-bi-chemistry",
+      "title": "砷、锑、铋的惰性电子对效应、水解与硫化物酸碱性",
+      "chapter": "第12~13章 p区元素精简版（硼、锡铅、砷锑铋）",
+      "branch": "🟢 元素化学精简版",
+      "studyOrder": 4,
+      "tags": ["核心概念", "反常特例", "易错排雷"],
+      "summary": "受{{惰性电子对效应}}支配，从 $\\text{As} \\to \\text{Sb} \\to \\text{Bi}$：+3 价稳定性依次{{增大}}、碱性增强、还原性减弱；+5 价稳定性依次{{降低}}、酸性减弱、氧化性急剧{{增强}}（$\\text{Bi}_2\\text{O}_5$ 极不稳定，偏铋酸钠 $\\text{NaBiO}_3$ 是极强氧化剂）。$\\text{As(III), Sb(III), Bi(III)}$ 卤化物均极易水解：$\\text{SbCl}_3, \\text{BiCl}_3$ 水解生成白色难溶{{氯化氧锑 $\\text{SbOCl}$}} 与{{氯化氧铋 $\\text{BiOCl}$}}。氢化物 $\\text{AsH}_3, \\text{SbH}_3, \\text{BiH}_3$ 剧毒、极不稳定、强还原性。",
+      "table": {
+        "headers": ["对比维度", "砷 As", "锑 Sb", "铋 Bi"],
+        "rows": [
+          ["$+3$ 价氧化物/氢氧化物", "$\\text{As}_2\\text{O}_3$（砒霜，白）/$\\text{H}_3\\text{AsO}_3$ 两性偏酸", "$\\text{Sb}_2\\text{O}_3$（白）/$\\text{Sb(OH)}_3$ 两性", "$\\text{Bi}_2\\text{O}_3$（黄）/$\\text{Bi(OH)}_3$ 弱碱性"],
+          ["$+5$ 价氧化性与代表", "$\\text{H}_3\\text{AsO}_4$ 中强酸，$E^\\ominus=0.56\\ \\text{V}$", "$\\text{Sb}_2\\text{O}_5$ 弱酸，$E^\\ominus=0.58\\ \\text{V}$", "$\\text{NaBiO}_3$ 极强氧化剂（$E^\\ominus \\approx 1.6\\ \\text{V}$），检 $\\text{Mn}^{2+}$"],
+          ["三氯化物水解产物", "$\\text{AsCl}_3 + 3\\text{H}_2\\text{O} \\to \\text{H}_3\\text{AsO}_3 + 3\\text{HCl}$", "$\\text{SbCl}_3 + \\text{H}_2\\text{O} \\rightleftharpoons \\text{SbOCl}\\downarrow + 2\\text{HCl}$", "$\\text{BiCl}_3 + \\text{H}_2\\text{O} \\rightleftharpoons \\text{BiOCl}\\downarrow + 2\\text{HCl}$"],
+          ["$+3$ 价硫化物颜色与酸碱性", "$\\text{As}_2\\text{S}_3$（雌黄，黄）**酸性**（溶碱不溶浓 HCl）", "$\\text{Sb}_2\\text{S}_3$（橙红）**两性**（既溶碱又溶浓 HCl）", "$\\text{Bi}_2\\text{S}_3$（黑）**碱性**（不溶碱，溶浓 HCl）"]
+        ]
+      },
+      "pitfalls": [
+        "【马氏试砷法区分砷镜与锑镜】含砷或含锑试样加 $\\text{Zn}+\\text{H}_2\\text{SO}_4$ 产生 $\\text{AsH}_3/\\text{SbH}_3$ 加热分解均得亮黑色镜面；鉴别方法：**砷镜可溶于 $\\text{NaClO}$**，而**锑镜不溶于 $\\text{NaClO}$**！",
+        "【$\\text{H}_3\\text{AsO}_3 + \\text{I}_2$ 反应的酸度控制】因 $E^\\ominus(\\text{H}_3\\text{AsO}_4/\\text{H}_3\\text{AsO}_3)=0.560\\ \\text{V}$ 与 $E^\\ominus(\\text{I}_2/\\text{I}^-)=0.535\\ \\text{V}$ 极近，中性/弱碱性时反应正向（$\\text{I}_2$ 氧化 $\\text{As(III)}$），强酸性时反应逆向（$\\text{I}^-$ 还原 $\\text{As(V)}$）。",
+        "【硫代酸盐的稳定性】$\\text{As}_2\\text{S}_3, \\text{Sb}_2\\text{S}_3$ 溶于 $\\text{Na}_2\\text{S}$ 生成硫代亚砷/锑酸盐（$\\text{AsS}_3^{3-}, \\text{SbS}_3^{3-}$），但硫代酸盐仅在中性或碱性中稳定，一经酸化立即重新析出硫化物沉淀并放出 $\\text{H}_2\\text{S}$。"
+      ]
+    }
+  ]
+}

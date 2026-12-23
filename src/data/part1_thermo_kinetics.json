@@ -1,0 +1,323 @@
+{
+  "partId": "part1_thermo_kinetics",
+  "branch": "🔵 物化基础",
+  "studyOrder": 1,
+  "chapters": [
+    "第1章 物质的状态",
+    "第2章 热力学与化学平衡",
+    "第3章 化学反应速率"
+  ],
+  "nodes": [
+    {
+      "id": "ch1-ideal-gas-dalton",
+      "title": "理想气体状态方程与道尔顿分压/分体积定律",
+      "chapter": "第1章 物质的状态",
+      "branch": "🔵 物化基础",
+      "studyOrder": 1,
+      "tags": ["高频计算", "解题套路", "易错排雷"],
+      "summary": "理想气体模型建立在{{分子间无相互作用}}和{{分子本身不占体积}}两个假设上，实际气体在{{高温低压}}下接近理想气体。混合气体中各组分分压 $p_i$ 等于该气体单独占有{{总体积}}时的压强，且总压等于各组分分压之和（$p_{\\text{总}} = \\sum p_i$）；各组分分体积 $V_i$ 等于同温、同{{总压}}下单独占有的体积，且满足 $p_i / p_{\\text{总}} = V_i / V_{\\text{总}} = n_i / n_{\\text{总}} = x_i$。采用{{排水集气法}}收集气体时，必须扣除该温度下水的{{饱和蒸气压}}：$p(\\text{气}) = p(\\text{大气}) - p(\\text{H}_2\\text{O})$。",
+      "formulas": [
+        {
+          "expr": "$pV = nRT = \\frac{m}{M}RT$",
+          "note": "SI制：$p(\\text{Pa}),\\ V(\\text{m}^3),\\ T(\\text{K}=t+273.15),\\ R=8.314\\ \\text{J}\\cdot\\text{mol}^{-1}\\cdot\\text{K}^{-1}$；若用 $p(\\text{kPa}),\\ V(\\text{L})$，则 $R$ 仍取 $8.314\\ \\text{kPa}\\cdot\\text{L}\\cdot\\text{mol}^{-1}\\cdot\\text{K}^{-1}$"
+        },
+        {
+          "expr": "$\\rho = \\frac{pM}{RT}$",
+          "note": "求气体密度或相对分子质量 $M = \\frac{mRT}{pV}$，注意 $M$ 单位为 $\\text{g}\\cdot\\text{mol}^{-1}$ 时 $\\rho$ 对应 $\\text{g}\\cdot\\text{m}^{-3}$（若 $p$ 用 $\\text{kPa}$ 则 $\\rho$ 为 $\\text{g}\\cdot\\text{L}^{-1}$）"
+        },
+        {
+          "expr": "$p_i = \\frac{n_i RT}{V_{\\text{总}}} = x_i p_{\\text{总}},\\quad V_i = x_i V_{\\text{总}}$",
+          "note": "用分压时配总体积 $V_{\\text{总}}$，用分体积时配总压 $p_{\\text{总}}$；$x_i$ 为摩尔分数（无量纲）"
+        },
+        {
+          "expr": "$p(\\text{气}) = p(\\text{大气}) - p^*(\\text{H}_2\\text{O})$",
+          "note": "排水集气法核心式，$p^*(\\text{H}_2\\text{O})$ 为该实验温度下水的饱和蒸气压"
+        }
+      ],
+      "steps": [
+        "审题判断是否涉及排水集气：若在水面上收集，先查表或用题给 $p^*(\\text{H}_2\\text{O})$ 算出干燥气体分压 $p(\\text{气}) = p(\\text{大气}) - p^*(\\text{H}_2\\text{O})$。",
+        "统一物理量单位：$T$ 必换算为 $\\text{K}$（$t + 273.15$）；推荐配套使用 $\\text{Pa}+\\text{m}^3$ 或 $\\text{kPa}+\\text{L}$，统一取 $R = 8.314$。",
+        "求各组分 $n_i$ 与 $n_{\\text{总}}$，再由 $p_i = n_i RT / V_{\\text{总}}$ 或 $p_i = x_i p_{\\text{总}}$ 计算分压与分体积。",
+        "若换算至标准状况（STP：$273.15\\ \\text{K},\\ 101.325\\ \\text{kPa}$）干燥气体体积，直接用 $V_0 = n \\times 22.4\\ \\text{L}\\cdot\\text{mol}^{-1}$。"
+      ],
+      "pitfalls": [
+        "【单位失配】$V$ 用 $\\text{mL}$ 或 $\\text{L}$ 却把 $p$ 代成 $\\text{Pa}$、$R$ 代成 $8.314$，导致结果差 $10^3$ 或 $10^6$ 倍（正确配对：$\\text{Pa}\\cdot\\text{m}^3 = \\text{kPa}\\cdot\\text{L} = \\text{J}$）。",
+        "【忘记扣水蒸气压】排水集气法直接用大气压代入 $pV = nRT$，算出的是气体与水蒸气的总物质的量而非干燥气体。",
+        "【恒温变容误判】一定量混合气体恒温改变体积时，各组分分压 $p_i$ 随体积变化，但摩尔分数 $x_i = n_i/n_{\\text{总}}$ 保持不变。"
+      ]
+    },
+    {
+      "id": "ch1-real-gas-vanderwaals",
+      "title": "实际气体与范德华方程校正",
+      "chapter": "第1章 物质的状态",
+      "branch": "🔵 物化基础",
+      "studyOrder": 1,
+      "tags": ["核心概念", "高频计算", "易错排雷"],
+      "summary": "实际气体在{{低温高压}}下严重偏离理想气体状态方程，根本原因是理想气体忽略了{{分子本身的体积}}与{{分子间的相互作用力}}。范德华方程通过引入两个特征常数 $a$（内压校正，反映{{分子间引力}}大小）和 $b$（已占体积校正，反映{{分子本身体积}}大小）进行修正。$a$、$b$ 越大，实际气体偏离理想气体的程度越{{大}}。",
+      "formulas": [
+        {
+          "expr": "$\\left(p + \\frac{an^2}{V^2}\\right)(V - nb) = nRT$",
+          "note": "$n$ mol 实际气体的范德华方程；$a$ 单位常为 $\\text{Pa}\\cdot\\text{m}^6\\cdot\\text{mol}^{-2}$，$b$ 单位为 $\\text{m}^3\\cdot\\text{mol}^{-1}$"
+        },
+        {
+          "expr": "$\\left(p + \\frac{a}{V_m^2}\\right)(V_m - b) = RT \\implies p = \\frac{RT}{V_m - b} - \\frac{a}{V_m^2}$",
+          "note": "摩尔体积形式（$V_m = V/n$），计算压强时直接移项代入，单位须与 $a, b$ 严格统一"
+        }
+      ],
+      "pitfalls": [
+        "【$a$ 与 $b$ 物理意义混淆】内压项 $an^2/V^2$ 是加在实测压力 $p$ 上的（分子间引力减弱了对器壁的撞击，故理想压比实测压大）；体积修正项 $nb$ 是从容器总体积 $V$ 中减去的（分子占去了自由活动空间）。",
+        "【高压偏差规律】体积被压缩（压力增大）时，理想气体方程与范德华方程的相对偏差显著增大；而高温低压下两项修正趋近于 0。",
+        "【$V_m$ 单位换算错误】范德华常数表中 $a, b$ 多采用 SI 单位（$\\text{Pa},\\ \\text{m}^3$），若题给体积为 $\\text{L}$，必须先乘 $10^{-3}$ 化为 $\\text{m}^3$ 再平方。"
+      ]
+    },
+    {
+      "id": "ch1-vapor-pressure-crystals",
+      "title": "液体饱和蒸气压、沸点与四大晶体类型",
+      "chapter": "第1章 物质的状态",
+      "branch": "🔵 物化基础",
+      "studyOrder": 1,
+      "tags": ["核心概念", "解题套路", "易错排雷"],
+      "summary": "密闭容器中蒸发速率等于凝结速率时达到气液相平衡，此时的蒸气压称为{{饱和蒸气压}} $p^*$。$p^*$ 仅与{{温度}}和{{液体种类}}有关，与液体的量无关，且随温度升高而{{升高}}；同温下分子间力越大，$p^*$ 越{{低}}、沸点越{{高}}。当液体的 $p^*$ 等于{{外界压力}}时发生沸腾，对应温度即沸点。固体按粒子排布是否有长程周期性分为{{晶体}}（有规则外形、各向异性、固定熔点）和{{非晶体}}；晶体按微粒间作用力分为离子、原子、分子、金属四类。",
+      "steps": [
+        "【密闭容器气化判饱和套路】给定温度、物质的量 $n$ 和该温下的 $p^*$，先用 $V_{\\text{全}} = nRT / p^*$ 算出液体恰好全部气化所需的临界体积。",
+        "若实际容器体积 $V \\le V_{\\text{全}}$，液体未完全气化，气液共存，蒸气压恒等于饱和蒸气压 $p = p^*$。",
+        "若实际容器体积 $V > V_{\\text{全}}$，液体全部气化且未饱和，按理想气体方程 $p = nRT / V$ 计算实际压强。"
+      ],
+      "table": {
+        "headers": ["晶体类型", "微粒间作用力", "典型实例", "熔点与硬度", "导电性"],
+        "rows": [
+          ["离子晶体", "离子键", "NaCl, MgO, CuCl2", "熔点较高、硬而脆", "固态不导电，熔融或水溶液导电"],
+          ["原子晶体", "共价键", "金刚石(C), SiO2, SiC, B4C, AlN", "熔点极高、硬度极大", "熔融导电性差，难溶于多数溶剂"],
+          ["分子晶体", "分子间力（范德华力/氢键）", "CO2, H2O, NH3, HCl, CH4", "熔点低、硬度小", "导电性差"],
+          ["金属晶体", "金属键", "Fe, Cu, Na", "差异很大（取决于金属键强弱）", "拥有自由电子，导热导电性极佳"]
+        ]
+      },
+      "pitfalls": [
+        "【误以为饱和蒸气压与液体量有关】只要容器内还有液相存在，改变液体多少或压缩体积（未使液体全部气化前），恒温下 $p^*$ 严格不变。",
+        "【沸点与蒸气压关系记反】同温下饱和蒸气压越高，说明分子越容易逸出，沸点越低（例：醋酸、水、乙醇、三氯甲烷同温 $p^*$ 依次增大，沸点依次降低）。",
+        "【熔点排序题先看晶体类型】比较不同物质熔点时，先按“原子晶体 > 离子晶体 > 分子晶体”大类排序（如 $\\text{SiO}_2 > \\text{CuCl}_2 > \\text{NH}_3 > \\text{PH}_3$），再在同类内部比键强/晶格能/氢键与色散力。"
+      ]
+    },
+    {
+      "id": "ch2-first-law-enthalpy",
+      "title": "状态函数、热力学第一定律与焓变",
+      "chapter": "第2章 热力学与化学平衡",
+      "branch": "🔵 物化基础",
+      "studyOrder": 1,
+      "tags": ["核心概念", "高频计算", "易错排雷"],
+      "summary": "热力学系统按物质与能量交换分为敞开、{{封闭}}和孤立系统。描述系统状态的宏观物理量称为{{状态函数}}（如 $p, V, T, U, H, S, G$），其改变量只取决于{{始态和终态}}，与途径无关；而热 $Q$ 和功 $W$ 是过程量，{{不是}}状态函数。封闭系统遵循热力学第一定律 $\\Delta U = Q + W$。在只做体积功（$W = -p_{\\text{外}}\\Delta V$）的条件下，恒容反应热 $Q_V = \\Delta U$，恒压反应热 $Q_p = \\Delta H$（焓定义 $H = U + pV$）。",
+      "formulas": [
+        {
+          "expr": "$\\Delta U = Q + W,\\quad W = -p_{\\text{外}}\\Delta V$",
+          "note": "符号规定：吸热 $Q>0$、放热 $Q<0$；环境对系统做功 $W>0$、系统对环境做功 $W<0$"
+        },
+        {
+          "expr": "$\\Delta H = \\Delta U + p\\Delta V = \\Delta U + \\Delta n(\\text{气})RT$",
+          "note": "恒温恒压理想气体反应适用；$\\Delta n(\\text{气}) = \\sum n_{\\text{生成物(g)}} - \\sum n_{\\text{反应物(g)}}$；注意 $\\Delta H$ 常用 $\\text{kJ}$ 而 $RT$ 为 $\\text{J}$，须除以 $1000$"
+        }
+      ],
+      "pitfalls": [
+        "【$Q, W$ 符号弄反】“系统对外做功 $150\\ \\text{kJ}$”对应 $W = -150\\ \\text{kJ}$；“系统放热 $50\\ \\text{kJ}$”对应 $Q = -50\\ \\text{kJ}$。",
+        "【$\\Delta H$ 与 $\\Delta U$ 换算漏除 1000】代入 $\\Delta H = \\Delta U + \\Delta n(\\text{气})RT$ 时，$R = 8.314\\ \\text{J}\\cdot\\text{mol}^{-1}\\cdot\\text{K}^{-1}$，若 $\\Delta H$ 单位为 $\\text{kJ}$，必须把 $\\Delta n RT$ 除以 $1000$。",
+        "【固体/液体误计入 $\\Delta n$】$\\Delta n(\\text{气})$ 只统计气态物质的化学计量数之差，凝聚相（固、液）体积变化可忽略，若全为固液则 $\\Delta H \\approx \\Delta U$。"
+      ]
+    },
+    {
+      "id": "ch2-hess-formation-combustion",
+      "title": "标准摩尔生成焓、燃烧焓与盖斯定律",
+      "chapter": "第2章 热力学与化学平衡",
+      "branch": "🔵 物化基础",
+      "studyOrder": 1,
+      "tags": ["高频计算", "解题套路", "易错排雷"],
+      "summary": "热力学标准状态规定标准压力 $p^\\ominus = 100\\ \\text{kPa}$、溶液标准浓度 $c^\\ominus = 1\\ \\text{mol}\\cdot\\text{L}^{-1}$（温度常取 $298.15\\ \\text{K}$）。{{标准摩尔生成焓}} $\\Delta_f H_m^\\ominus$ 指由各种元素的{{最稳定单质}}生成 $1\\ \\text{mol}$ 某纯物质的焓变，任意温度下最稳定单质的 $\\Delta_f H_m^\\ominus = 0$（如 $\\text{C(石墨, s)},\\ \\text{S(斜方/正交, s)},\\ \\text{Br}_2(\\text{l}),\\ \\text{I}_2(\\text{s}),\\ \\text{Hg(l)}$）。{{标准摩尔燃烧焓}} $\\Delta_c H_m^\\ominus$ 指 $1\\ \\text{mol}$ 物质在 $\\text{O}_2$ 中{{完全燃烧}}生成指定产物（$\\text{C}\\to\\text{CO}_2(\\text{g}),\\ \\text{H}\\to\\text{H}_2\\text{O}(\\text{l}),\\ \\text{S}\\to\\text{SO}_2(\\text{g}),\\ \\text{N}\\to\\text{N}_2(\\text{g})$）的焓变。{{盖斯定律}}表明反应热只与始终态有关，与途径无关。",
+      "formulas": [
+        {
+          "expr": "$\\Delta_r H_m^\\ominus = \\sum \\nu_B \\Delta_f H_m^\\ominus(\\text{生成物}) - \\sum |\\nu_B| \\Delta_f H_m^\\ominus(\\text{反应物})$",
+          "note": "用生成焓算：生成物减反应物！单位 $\\text{kJ}\\cdot\\text{mol}^{-1}$"
+        },
+        {
+          "expr": "$\\Delta_r H_m^\\ominus = \\sum |\\nu_B| \\Delta_c H_m^\\ominus(\\text{反应物}) - \\sum \\nu_B \\Delta_c H_m^\\ominus(\\text{生成物})$",
+          "note": "用燃烧焓算：反应物减生成物！与生成焓公式方向相反"
+        }
+      ],
+      "steps": [
+        "核对热化学方程式：确认各物质的聚集状态（$\\text{g, l, s}$ 及晶型）与化学计量系数，注意 $\\Delta_r H_m^\\ominus$ 对应“每摩尔反应”（$\\xi = 1\\ \\text{mol}$）。",
+        "若已知各物质 $\\Delta_f H_m^\\ominus$，用“生成物总和 $-$ 反应物总和”（最稳定单质代 $0$）。",
+        "若已知各物质 $\\Delta_c H_m^\\ominus$，用“反应物总和 $-$ 生成物总和”（$\\text{O}_2, \\text{CO}_2(\\text{g}), \\text{H}_2\\text{O}(\\text{l})$ 等完全燃烧产物代 $0$）。",
+        "若给出多个分步反应，用盖斯定律代数加减：方程式乘 $k$ 则 $\\Delta H$ 乘 $k$，方程式倒写则 $\\Delta H$ 变号。"
+      ],
+      "pitfalls": [
+        "【生成焓与燃烧焓减法方向写反】口诀：“生成用生减反，燃烧用反减生”。",
+        "【非最稳定单质/非完全燃烧产物误当 0】$\\text{C(金刚石)}$、$\\text{Hg(s)}$、$\\text{O}_3(\\text{g})$、$\\text{Br}_2(\\text{g})$ 的 $\\Delta_f H_m^\\ominus \\neq 0$；$\\text{C(石墨)} + \\frac{1}{2}\\text{O}_2(\\text{g}) \\to \\text{CO}(\\text{g})$ 的焓变是 $\\text{CO}$ 的生成焓，但**不是**石墨的燃烧焓（因为 $\\text{CO}$ 不是完全燃烧产物）。",
+        "【聚集状态看错】$\\text{H}_2\\text{O}(\\text{l})$ 与 $\\text{H}_2\\text{O}(\\text{g})$ 的 $\\Delta_f H_m^\\ominus$ 数值不同（$-285.8$ vs $-241.8\\ \\text{kJ}\\cdot\\text{mol}^{-1}$），计算时务必核对相态。"
+      ]
+    },
+    {
+      "id": "ch2-entropy-gibbs-spontaneity",
+      "title": "熵、吉布斯自由能与反应自发性判据",
+      "chapter": "第2章 热力学与化学平衡",
+      "branch": "🔵 物化基础",
+      "studyOrder": 1,
+      "tags": ["高频计算", "解题套路", "易错排雷"],
+      "summary": "熵 $S$ 量度系统内部微观混乱度，规定 $0\\ \\text{K}$ 时纯物质完美晶体的熵为 $0$，因此任意 $298\\ \\text{K}$ 下最稳定单质的标准摩尔规定熵 $S_m^\\ominus$ {{不为 0}}。在恒温恒压、只做体积功的条件下，摩尔反应吉布斯自由能变 $\\Delta_r G_m$ 是反应自发性的总判据：$\\Delta_r G_m < 0$ 正向自发，$= 0$ 达平衡，$> 0$ 逆向自发。实际计算中近似认为 $\\Delta_r H_m^\\ominus$ 和 $\\Delta_r S_m^\\ominus$ 随温度变化不大，但 $\\Delta_r G_m^\\ominus(T)$ 随温度变化{{不可忽略}}。",
+      "formulas": [
+        {
+          "expr": "$\\Delta_r G_m^\\ominus(T) \\approx \\Delta_r H_m^\\ominus(298\\ \\text{K}) - T\\Delta_r S_m^\\ominus(298\\ \\text{K})$",
+          "note": "极易错单位：$\\Delta_r H_m^\\ominus$ 为 $\\text{kJ}\\cdot\\text{mol}^{-1}$，而 $\\Delta_r S_m^\\ominus$ 为 $\\text{J}\\cdot\\text{mol}^{-1}\\cdot\\text{K}^{-1}$，代入时须把 $\\Delta_r S_m^\\ominus$ 除以 $1000$！"
+        },
+        {
+          "expr": "$\\Delta_r S_m^\\ominus = \\sum \\nu_B S_m^\\ominus(\\text{生}) - \\sum |\\nu_B| S_m^\\ominus(\\text{反}),\\quad \\Delta_r G_m^\\ominus = \\sum \\nu_B \\Delta_f G_m^\\ominus(\\text{生}) - \\sum |\\nu_B| \\Delta_f G_m^\\ominus(\\text{反})$",
+          "note": "最稳定单质 $\\Delta_f G_m^\\ominus = 0$，但 $S_m^\\ominus > 0$（绝不为 0）"
+        },
+        {
+          "expr": "$T_{\\text{转}} = \\frac{\\Delta_r H_m^\\ominus}{\\Delta_r S_m^\\ominus}$",
+          "note": "令 $\\Delta_r G_m^\\ominus(T) = 0$ 求转变温度（仅当 $\\Delta H$ 与 $\\Delta S$ 同号时存在）；注意分子分母同为 $\\text{kJ}$ 或同为 $\\text{J}$"
+        }
+      ],
+      "steps": [
+        "先由 $298\\ \\text{K}$ 附录数据算出 $\\Delta_r H_m^\\ominus$（$\\text{kJ}\\cdot\\text{mol}^{-1}$）和 $\\Delta_r S_m^\\ominus$（$\\text{J}\\cdot\\text{mol}^{-1}\\cdot\\text{K}^{-1}$）。",
+        "若只给 $298\\ \\text{K}$ 的 $\\Delta_f G_m^\\ominus$ 与 $\\Delta_f H_m^\\ominus$ 求任意温度 $T$ 下的 $\\Delta_r G_m^\\ominus(T)$：先用 $298\\ \\text{K}$ 数据反推 $\\Delta_r S_m^\\ominus = (\\Delta_r H_m^\\ominus - \\Delta_r G_m^\\ominus)/298$，再代入目标温度 $T$。",
+        "计算 $\\Delta_r G_m^\\ominus(T) = \\Delta_r H_m^\\ominus - T \\cdot (\\Delta_r S_m^\\ominus / 1000)$ 判断标准态下自发方向。",
+        "若求反应开始正向（或逆向）自发的临界温度，令 $\\Delta_r G_m^\\ominus(T) = 0$ 解出 $T_{\\text{转}}$，再结合 $\\Delta H, \\Delta S$ 符号确定高于还是低于 $T_{\\text{转}}$。"
+      ],
+      "table": {
+        "headers": ["$\\Delta_r H_m^\\ominus$", "$\\Delta_r S_m^\\ominus$", "$\\Delta_r G_m^\\ominus = \\Delta H - T\\Delta S$", "自发性结论与实例"],
+        "rows": [
+          ["$< 0$（放热）", "$> 0$（熵增）", "恒 $< 0$", "任何温度均自发（无转变温度），如 $\\text{H}_2\\text{O}_2$ 分解"],
+          ["$> 0$（吸热）", "$< 0$（熵减）", "恒 $> 0$", "任何温度均非自发（无转变温度），如 $\\text{CO}\\to\\text{C}+\\frac{1}{2}\\text{O}_2$"],
+          ["$> 0$（吸热）", "$> 0$（熵增）", "高温 $< 0$，低温 $> 0$", "高温自发（$T > T_{\\text{转}}$），如 $\\text{CaCO}_3$ 分解"],
+          ["$< 0$（放热）", "$< 0$（熵减）", "低温 $< 0$，高温 $> 0$", "低温自发（$T < T_{\\text{转}}$），如 $\\text{NH}_3 + \\text{HCl} \\to \\text{NH}_4\\text{Cl}$"]
+        ]
+      },
+      "pitfalls": [
+        "【熵的单位未除以 1000】这是热力学计算第一大丢分点：$\\Delta_r S_m^\\ominus$ 单位是 $\\text{J}\\cdot\\text{mol}^{-1}\\cdot\\text{K}^{-1}$，必须换算成 $\\text{kJ}$ 才能与 $\\Delta_r H_m^\\ominus$ 相减或相除。",
+        "【误用 $\\Delta_r G_m^\\ominus$ 代替 $\\Delta_r G_m$】非标准状态下不能直接用 $\\Delta_r G_m^\\ominus$ 判方向，必须用等温式算 $\\Delta_r G_m$；且 $\\Delta_r G_m^\\ominus(T) \\neq \\Delta_r G_m^\\ominus(298\\ \\text{K})$，不能忽略温度对 $\\Delta_r G_m^\\ominus$ 的影响。",
+        "【误以为单质标准摩尔熵为 0】单质的 $\\Delta_f H_m^\\ominus = 0$、$\\Delta_f G_m^\\ominus = 0$，但标准摩尔熵 $S_m^\\ominus \\neq 0$（只有在 $0\\ \\text{K}$ 完美晶体才为 $0$）。"
+      ]
+    },
+    {
+      "id": "ch2-equilibrium-constant-isotherm",
+      "title": "标准平衡常数、多重平衡与化学反应等温式",
+      "chapter": "第2章 热力学与化学平衡",
+      "branch": "🔵 物化基础",
+      "studyOrder": 1,
+      "tags": ["高频计算", "解题套路", "易错排雷"],
+      "summary": "标准平衡常数 $K^\\ominus$ 是无量纲常数，仅是{{温度}}的函数，衡量反应进行的限度。表达式中气体用相对分压 $p_i/p^\\ominus$（$p^\\ominus=100\\ \\text{kPa}$），溶液用相对浓度 $c_i/c^\\ominus$（$c^\\ominus=1\\ \\text{mol}\\cdot\\text{L}^{-1}$）；{{纯固体、纯液体}}及稀溶液中作溶剂的{{水}}均不写入表达式。遵循{{多重平衡规则}}：反应相加（减），$K^\\ominus$ 相乘（除）；反应乘 $k$，$K^\\ominus$ 取 $k$ 次方。任意状态下的反应方向由{{化学反应等温式}} $\\Delta_r G_m = \\Delta_r G_m^\\ominus + RT\\ln J = RT\\ln(J/K^\\ominus)$ 判定：$J < K^\\ominus$ 正向进行，$J = K^\\ominus$ 平衡，$J > K^\\ominus$ 逆向进行。",
+      "formulas": [
+        {
+          "expr": "$\\Delta_r G_m^\\ominus = -RT\\ln K^\\ominus$",
+          "note": "计算 $K^\\ominus$ 时注意 $\\Delta_r G_m^\\ominus$ 须化为 $\\text{J}\\cdot\\text{mol}^{-1}$（乘 $10^3$），与 $R = 8.314\\ \\text{J}\\cdot\\text{mol}^{-1}\\cdot\\text{K}^{-1}$ 匹配"
+        },
+        {
+          "expr": "$\\Delta_r G_m = \\Delta_r G_m^\\ominus + RT\\ln J = RT\\ln\\frac{J}{K^\\ominus}$",
+          "note": "化学反应等温方程式；$J$ 为任意时刻的反应商（形式同 $K^\\ominus$，但代入瞬时分压/浓度）"
+        },
+        {
+          "expr": "$\\alpha = \\frac{\\text{已转化的量}}{\\text{起始量}} \\times 100\\%$",
+          "note": "转化率定义，结合“始—变—平”三段式列方程求解"
+        }
+      ],
+      "steps": [
+        "写出配平的化学方程式，列出“起始—变化—平衡”三段式（物质的量 $n$ 或浓度 $c$）。",
+        "若为气相反应，求平衡总物质的量 $n_{\\text{总}}$，用 $p_i = (n_i / n_{\\text{总}}) p_{\\text{总}}$ 或 $p_i = n_i RT / V$ 算出各组分平衡分压。",
+        "将平衡分压除以 $p^\\ominus = 100\\ \\text{kPa}$（或平衡浓度除以 $1\\ \\text{mol}\\cdot\\text{L}^{-1}$）代入 $K^\\ominus$ 表达式求解。",
+        "若判断任意态方向，代入瞬时数据算出 $J$ 与 $K^\\ominus$ 比较（或直接算 $\\Delta_r G_m$ 符号）。"
+      ],
+      "pitfalls": [
+        "【气相算 $K^\\ominus$ 忘记除以 $100\\ \\text{kPa}$】当 $\\Delta n(\\text{气}) \\neq 0$ 时，直接用 $\\text{kPa}$ 或 $\\text{Pa}$ 数值代入而不除以 $p^\\ominus = 100\\ \\text{kPa}$，会导致 $K^\\ominus$ 错几个数量级。",
+        "【非稀溶液反应漏写水】稀溶液中大量水不写入 $K^\\ominus$，但像酯化反应 $\\text{C}_2\\text{H}_5\\text{OH(l)} + \\text{CH}_3\\text{COOH(l)} \\rightleftharpoons \\text{CH}_3\\text{COOC}_2\\text{H}_5\\text{(l)} + \\text{H}_2\\text{O(l)}$ 中水量少且浓度变化，$\\text{H}_2\\text{O}$ 必须写入 $K^\\ominus$。",
+        "【$\\Delta_r G_m^\\ominus = -RT\\ln K^\\ominus$ 忘转 $\\text{J}$】直接把 $\\text{kJ}$ 数值代入除以 $8.314T$，导致算出的 $K^\\ominus$ 完全错误。"
+      ]
+    },
+    {
+      "id": "ch2-equilibrium-shift-vanthoff",
+      "title": "化学平衡移动与范特霍夫方程",
+      "chapter": "第2章 热力学与化学平衡",
+      "branch": "🔵 物化基础",
+      "studyOrder": 1,
+      "tags": ["高频计算", "易错排雷", "核心概念"],
+      "summary": "改变浓度、压强仅改变反应商 $J$ 而{{不改变}} $K^\\ominus$；改变温度会改变{{标准平衡常数 $K^\\ominus$}}；催化剂同等加快正逆反应速率，只缩短达平衡时间，{{不使平衡移动}}。遵循{{勒·夏特列原理}}：增加反应物浓度或减小产物浓度，平衡正向移动；压缩体积增压，平衡向{{气体分子数减小}}方向移动（$\\Delta n(\\text{气}) = 0$ 时不移动）；升高温度，平衡向{{吸热}}（$\\Delta_r H_m^\\ominus > 0$）方向移动，定量关系由{{范特霍夫方程}}描述。",
+      "formulas": [
+        {
+          "expr": "$\\ln\\frac{K_2^\\ominus}{K_1^\\ominus} = \\frac{\\Delta_r H_m^\\ominus}{R}\\left(\\frac{T_2 - T_1}{T_1 T_2}\\right) = -\\frac{\\Delta_r H_m^\\ominus}{R}\\left(\\frac{1}{T_2} - \\frac{1}{T_1}\\right)$",
+          "note": "范特霍夫方程（假定 $\\Delta_r H_m^\\ominus$ 不随 $T$ 变）；$\\Delta_r H_m^\\ominus$ 必须换算为 $\\text{J}\\cdot\\text{mol}^{-1}$，$R = 8.314\\ \\text{J}\\cdot\\text{mol}^{-1}\\cdot\\text{K}^{-1}$"
+        }
+      ],
+      "table": {
+        "headers": ["通入惰性气体的方式", "各反应气体分压 $p_i$ 变化", "反应商 $J$ 与平衡移动（$\\Delta n(\\text{气}) \\neq 0$）"],
+        "rows": [
+          ["保持总体积 $V$ 不变（恒容）", "各组分 $p_i = n_i RT/V$ 均不变", "$J = K^\\ominus$，平衡不移动"],
+          ["保持总压强 $p_{\\text{总}}$ 不变（恒压）", "总体积增大，各组分 $p_i$ 同比例减小", "等效于减压，平衡向气体分子数增大的方向移动"]
+        ]
+      },
+      "pitfalls": [
+        "【惰性气体恒容/恒压混淆】判断惰性气体对平衡的影响，核心是看各反应气体的分压 $p_i$ 变不变：恒容 $p_i$ 不变则平衡不动；恒压体积膨胀、$p_i$ 减小，向气体分子数增多方向移动。",
+        "【增加某反应物浓度误以为自身转化率升高】增加反应物 A 浓度，平衡正向移动，另一反应物 B 的转化率 $\\alpha_B$ 升高，但 A 自身的转化率 $\\alpha_A$ 反而降低；减小产物浓度才使 $\\alpha_A, \\alpha_B$ 都升高。",
+        "【范特霍夫方程 $T_1, T_2$ 对应写反】公式左边是 $\\ln(K_2^\\ominus / K_1^\\ominus)$ 时，右边括号必须是 $(T_2 - T_1)/(T_1 T_2)$，且切记 $\\Delta_r H_m^\\ominus$ 乘 $10^3$ 化成 $\\text{J}$。"
+      ]
+    },
+    {
+      "id": "ch3-rate-law-initial-rate",
+      "title": "速率方程、k 单位通式与初始速率法",
+      "chapter": "第3章 化学反应速率",
+      "branch": "🔵 物化基础",
+      "studyOrder": 1,
+      "tags": ["高频计算", "解题套路", "易错排雷"],
+      "summary": "化学反应速率方程 $v = k c_A^x c_B^y$ 定量描述浓度对速率的影响，其中 $k$ 为{{反应速率常数}}（取决于反应本性、温度和催化剂，与浓度无关），$x, y$ 为各反应物的{{分级数}}，$n = x + y$ 为总反应级数。只有{{基元反应}}可直接按{{质量作用定律}}将计量系数写为级数（$x=a, y=b$）；{{复合反应}}的级数必须通过实验（如{{初始速率法}}）测定，可为整数、分数、零甚至负数。",
+      "formulas": [
+        {
+          "expr": "$v = k c_A^x c_B^y,\\quad n = x + y$",
+          "note": "一般速率方程形式；$x, y$ 为反应级数，复合反应中与化学计量系数无必然相等关系"
+        },
+        {
+          "expr": "$k\\text{ 的单位通式：}(\\text{mol}\\cdot\\text{L}^{-1})^{1-n}\\cdot\\text{s}^{-1}$",
+          "note": "时间单位也可为 $\\text{min}^{-1}$ 或 $\\text{h}^{-1}$；零级 $\\text{mol}\\cdot\\text{L}^{-1}\\cdot\\text{s}^{-1}$，一级 $\\text{s}^{-1}$，二级 $\\text{L}\\cdot\\text{mol}^{-1}\\cdot\\text{s}^{-1}$"
+        }
+      ],
+      "steps": [
+        "【初始速率法第一步】挑选两组数据，使其中一种反应物浓度不变（如 $c_B$ 相同），另一种改变（$c_{A2}/c_{A1}$）。",
+        "将两组速率相除：$\\frac{v_2}{v_1} = \\left(\\frac{c_{A2}}{c_{A1}}\\right)^x$，解出级数 $x$；同理固定 $c_A$ 求出 $y$，得速率方程 $v = k c_A^x c_B^y$。",
+        "任选一组实验数据代入已求出的速率方程，计算速率常数 $k$，并用通式 $(\\text{mol}\\cdot\\text{L}^{-1})^{1-n}\\cdot\\text{s}^{-1}$ 核对 $k$ 的单位。",
+        "（验证）将 $k$ 代入另一组实验数据检验算出的速率是否一致。"
+      ],
+      "pitfalls": [
+        "【乱套质量作用定律】把非基元反应（复合反应）的方程式计量系数直接当成速率方程的指数 $x, y$ 是最常见错误，必须看题干是否指明“基元反应”或给实验数据。",
+        "【忘记写或写错 $k$ 的单位】总级数 $n$ 不同时 $k$ 的单位完全不同，熟记通式 $(\\text{mol}\\cdot\\text{L}^{-1})^{1-n}\\cdot t^{-1}$ 甚至能直接从题给 $k$ 的单位反推出总级数 $n$！",
+        "【误以为改变浓度会改变 $k$】速率常数 $k$ 只与温度、反应本性、催化剂有关，与反应物浓度无关。"
+      ]
+    },
+    {
+      "id": "ch3-arrhenius-activation-energy",
+      "title": "阿伦尼乌斯方程、活化能与热力学焓变关系",
+      "chapter": "第3章 化学反应速率",
+      "branch": "🔵 物化基础",
+      "studyOrder": 1,
+      "tags": ["高频计算", "核心概念", "易错排雷"],
+      "summary": "温度升高使活化分子百分数增大，反应速率常数 $k$ 呈指数增大，定量关系由{{阿伦尼乌斯方程}} $k = A e^{-E_a/(RT)}$ 描述。{{活化能}} $E_a$ 是活化分子平均能量与反应物分子平均能量之差，与浓度无关，在不太大温度范围内近似与温度无关。可逆反应的正、逆反应活化能 $E_{a1}$、$E_{a2}$ 与标准摩尔反应焓变满足 $\\Delta_r H_m^\\ominus = E_{a1} - E_{a2}$。{{催化剂}}通过改变反应途径、同等幅度降低正逆反应活化能来加快反应速率，但{{不改变}} $\\Delta_r H_m^\\ominus$ 和 $K^\\ominus$。",
+      "formulas": [
+        {
+          "expr": "$k = A e^{-\\frac{E_a}{RT}} \\implies \\ln k = -\\frac{E_a}{RT} + \\ln A$",
+          "note": "$A$ 为指前因子（频率因子）；$E_a$ 须用 $\\text{J}\\cdot\\text{mol}^{-1}$，$R = 8.314\\ \\text{J}\\cdot\\text{mol}^{-1}\\cdot\\text{K}^{-1}$"
+        },
+        {
+          "expr": "$\\ln\\frac{k_2}{k_1} = -\\frac{E_a}{R}\\left(\\frac{1}{T_2} - \\frac{1}{T_1}\\right) = \\frac{E_a}{R}\\left(\\frac{T_2 - T_1}{T_1 T_2}\\right)$",
+          "note": "两温度式高频计算！注意 $k_2/k_1$ 与 $T_2 - T_1$ 的角标严格一致"
+        },
+        {
+          "expr": "$\\Delta_r H_m^\\ominus = E_{a1} - E_{a2}$",
+          "note": "$E_{a1}$ 为正反应活化能，$E_{a2}$ 为逆反应活化能；吸热反应 $E_{a1} > E_{a2}$，放热反应 $E_{a1} < E_{a2}$"
+        }
+      ],
+      "steps": [
+        "确认已知两温度 $T_1, T_2$（必须换算为 $\\text{K}$）以及对应速率常数比值 $k_2/k_1$（若题给“速率加快至 $m$ 倍”且浓度不变，则 $k_2/k_1 = m$）。",
+        "代入两温度阿伦尼乌斯公式 $\\ln(k_2/k_1) = \\frac{E_a}{R}\\frac{T_2 - T_1}{T_1 T_2}$，解出 $E_a$（算得单位为 $\\text{J}\\cdot\\text{mol}^{-1}$，常换算为 $\\text{kJ}\\cdot\\text{mol}^{-1}$）。",
+        "若已知正反应活化能 $E_{a1}$ 和反应焓变 $\\Delta_r H_m^\\ominus$ 求逆反应活化能，直接用 $E_{a2} = E_{a1} - \\Delta_r H_m^\\ominus$。"
+      ],
+      "pitfalls": [
+        "【$E_a$ 单位忘记与 $R$ 统一】代入阿伦尼乌斯方程时，$E_a$ 常以 $\\text{kJ}\\cdot\\text{mol}^{-1}$ 给出，务必乘 $10^3$ 化为 $\\text{J}\\cdot\\text{mol}^{-1}$ 再除以 $R = 8.314$。",
+        "【$E_a$ 大小对温度敏感度判反】由公式可知，$E_a$ 越大的反应，升高相同温度时 $k_2/k_1$ 增幅越**大**（对温度越敏感）。",
+        "【放热/吸热反应与正逆活化能关系搞反】$\\Delta_r H_m^\\ominus = E_{a1} - E_{a2}$：吸热反应 $\\Delta H > 0$，故正反应能垒更高（$E_{a1} > E_{a2}$）；催化剂使 $E_{a1}$ 和 $E_{a2}$ 降低**相同数值**，故 $\\Delta H$ 不变。"
+      ]
+    }
+  ]
+}
