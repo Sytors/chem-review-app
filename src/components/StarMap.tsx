@@ -204,26 +204,93 @@ export const StarMap: React.FC<StarMapProps> = ({
     [cancelAnimation]
   );
 
-  // Pointer drag pan (immediately interrupts auto-pan)
+  const activePointersRef = useRef<Map<number, { x: number; y: number }>>(new Map());
+  const pinchRef = useRef<{
+    active: boolean;
+    startDist: number;
+    startScale: number;
+    startTx: number;
+    startTy: number;
+    midX: number;
+    midY: number;
+  }>({
+    active: false,
+    startDist: 0,
+    startScale: 1,
+    startTx: 0,
+    startTy: 0,
+    midX: 0,
+    midY: 0,
+  });
+
+  // Pointer drag pan & two-finger pinch-to-zoom (immediately interrupts auto-pan)
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.button !== 0) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
     cancelAnimation();
-    dragRef.current = {
-      active: true,
-      startX: e.clientX,
-      startY: e.clientY,
-      origTx: viewportRef.current.tx,
-      origTy: viewportRef.current.ty,
-      moved: false,
-    };
-    setIsDragging(true);
+    activePointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+    if (activePointersRef.current.size === 2) {
+      const pts = Array.from(activePointersRef.current.values());
+      const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+      const rect = containerRef.current?.getBoundingClientRect();
+      const midX = (pts[0].x + pts[1].x) / 2 - (rect?.left ?? 0);
+      const midY = (pts[0].y + pts[1].y) / 2 - (rect?.top ?? 0);
+      pinchRef.current = {
+        active: true,
+        startDist: Math.max(10, dist),
+        startScale: viewportRef.current.scale,
+        startTx: viewportRef.current.tx,
+        startTy: viewportRef.current.ty,
+        midX,
+        midY,
+      };
+      dragRef.current.active = false;
+      dragRef.current.moved = true;
+      setIsDragging(true);
+      return;
+    }
+
+    if (activePointersRef.current.size === 1) {
+      pinchRef.current.active = false;
+      dragRef.current = {
+        active: true,
+        startX: e.clientX,
+        startY: e.clientY,
+        origTx: viewportRef.current.tx,
+        origTy: viewportRef.current.ty,
+        moved: false,
+      };
+      setIsDragging(true);
+    }
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (activePointersRef.current.has(e.pointerId)) {
+      activePointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    }
+
+    if (pinchRef.current.active && activePointersRef.current.size >= 2) {
+      const pts = Array.from(activePointersRef.current.values());
+      const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+      const rect = containerRef.current?.getBoundingClientRect();
+      const curMidX = (pts[0].x + pts[1].x) / 2 - (rect?.left ?? 0);
+      const curMidY = (pts[0].y + pts[1].y) / 2 - (rect?.top ?? 0);
+
+      const p = pinchRef.current;
+      const nextScale = Math.min(2.4, Math.max(0.32, p.startScale * (dist / p.startDist)));
+      const ratio = nextScale / p.startScale;
+      setViewport({
+        scale: nextScale,
+        tx: curMidX - (p.midX - p.startTx) * ratio,
+        ty: curMidY - (p.midY - p.startTy) * ratio,
+      });
+      return;
+    }
+
     if (!dragRef.current.active) return;
     const dx = e.clientX - dragRef.current.startX;
     const dy = e.clientY - dragRef.current.startY;
-    if (Math.abs(dx) > 3 || Math.abs(dy) > 3) {
+    if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
       dragRef.current.moved = true;
     }
     setViewport((prev) => ({
@@ -233,9 +300,15 @@ export const StarMap: React.FC<StarMapProps> = ({
     }));
   };
 
-  const handlePointerUp = () => {
-    dragRef.current.active = false;
-    setIsDragging(false);
+  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    activePointersRef.current.delete(e.pointerId);
+    if (activePointersRef.current.size < 2) {
+      pinchRef.current.active = false;
+    }
+    if (activePointersRef.current.size === 0) {
+      dragRef.current.active = false;
+      setIsDragging(false);
+    }
   };
 
   const zoomBy = (factor: number) => {
@@ -313,8 +386,9 @@ export const StarMap: React.FC<StarMapProps> = ({
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
+      onPointerCancel={handlePointerUp}
       onPointerLeave={handlePointerUp}
-      className={`relative w-full h-full overflow-hidden select-none ${
+      className={`relative w-full h-full overflow-hidden select-none touch-none ${
         isDragging ? 'cursor-grabbing' : 'cursor-grab'
       }`}
       style={{

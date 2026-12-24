@@ -132,7 +132,7 @@ export const TopToolbar: React.FC<TopToolbarProps> = ({
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-30 h-14 px-3 lg:px-4 flex items-center justify-between gap-2 bg-[#080f1f]/85 backdrop-blur-xl border-b border-slate-700/50 shadow-lg shadow-black/30">
+    <header className="fixed top-0 left-0 right-0 z-30 h-14 px-2 sm:px-3 lg:px-4 flex items-center justify-between gap-1.5 sm:gap-2 bg-[#080f1f]/85 backdrop-blur-xl border-b border-slate-700/50 shadow-lg shadow-black/30">
       {/* Left: Title + Progress */}
       <div className="flex items-center gap-3 shrink-0">
         <div className="flex items-center gap-2">
@@ -167,17 +167,17 @@ export const TopToolbar: React.FC<TopToolbarProps> = ({
       </div>
 
       {/* Center: Live Search */}
-      <div className="relative flex-1 max-w-md mx-1">
+      <div className="relative flex-1 min-w-0 max-w-md mx-0.5 sm:mx-1">
         <div className="relative flex items-center">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 pointer-events-none" />
+          <Search className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-400 absolute left-2.5 sm:left-3 pointer-events-none" />
           <input
             type="text"
             value={query}
             onFocus={() => setSearchFocused(true)}
-            onBlur={() => setTimeout(() => setSearchFocused(false), 160)}
+            onBlur={() => setTimeout(() => setSearchFocused(false), 220)}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="搜考点/公式：镧系收缩、能斯特、硼砂、Cr..."
-            className="w-full h-9 pl-9 pr-8 rounded-lg bg-slate-900/90 border border-slate-700/70 text-xs sm:text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-cyan-400/70 focus:ring-2 focus:ring-cyan-500/20 transition"
+            placeholder="搜考点/公式：镧系收缩、能斯特、Cr..."
+            className="w-full h-9 pl-8 sm:pl-9 pr-7 sm:pr-8 rounded-lg bg-slate-900/90 border border-slate-700/70 text-xs sm:text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-cyan-400/70 focus:ring-2 focus:ring-cyan-500/20 transition"
           />
           {query && (
             <button
@@ -242,13 +242,13 @@ export const TopToolbar: React.FC<TopToolbarProps> = ({
       </div>
 
       {/* Right: Controls */}
-      <div className="flex items-center gap-1.5 shrink-0">
+      <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
         {/* Filter Unmastered/Fuzzy */}
         <button
           type="button"
           onClick={onToggleOnlyUnmastered}
           title="仅看未掌握或模糊节点"
-          className={`h-8 px-2.5 rounded-lg text-xs font-medium flex items-center gap-1.5 border transition cursor-pointer ${
+          className={`h-8 px-2 sm:px-2.5 rounded-lg text-xs font-medium flex items-center gap-1.5 border transition cursor-pointer ${
             onlyUnmastered
               ? 'bg-amber-500/20 border-amber-400/60 text-amber-200 shadow-sm shadow-amber-500/20'
               : 'bg-slate-900/80 border-slate-700/70 text-slate-300 hover:bg-slate-800 hover:text-slate-100'
@@ -263,7 +263,7 @@ export const TopToolbar: React.FC<TopToolbarProps> = ({
           type="button"
           onClick={onToggleExpandAll}
           title={allExpanded ? '一键收起章节' : '全部展开星图'}
-          className="h-8 px-2.5 rounded-lg text-xs font-medium flex items-center gap-1.5 bg-slate-900/80 border border-slate-700/70 text-slate-300 hover:bg-slate-800 hover:text-slate-100 transition cursor-pointer"
+          className="h-8 px-2 sm:px-2.5 rounded-lg text-xs font-medium flex items-center gap-1.5 bg-slate-900/80 border border-slate-700/70 text-slate-300 hover:bg-slate-800 hover:text-slate-100 transition cursor-pointer"
         >
           {allExpanded ? (
             <>
@@ -283,7 +283,7 @@ export const TopToolbar: React.FC<TopToolbarProps> = ({
           type="button"
           onClick={onToggleLearningPath}
           title="开启学习路径：显示 ①~④ 阶复习顺序"
-          className={`h-8 px-2.5 rounded-lg text-xs font-medium flex items-center gap-1.5 border transition cursor-pointer ${
+          className={`hidden sm:flex h-8 px-2.5 rounded-lg text-xs font-medium items-center gap-1.5 border transition cursor-pointer ${
             showLearningPath
               ? 'bg-cyan-500/20 border-cyan-400/60 text-cyan-200 shadow-sm shadow-cyan-500/20'
               : 'bg-slate-900/80 border-slate-700/70 text-slate-300 hover:bg-slate-800 hover:text-slate-100'
@@ -372,10 +372,11 @@ export const TopToolbar: React.FC<TopToolbarProps> = ({
         <button
           type="button"
           onClick={onOpenQuiz}
-          className="relative h-8 px-3 rounded-lg text-xs font-semibold flex items-center gap-1.5 bg-gradient-to-r from-amber-500/25 via-orange-500/25 to-rose-500/25 border border-amber-400/50 text-amber-200 hover:from-amber-500/35 hover:to-rose-500/35 shadow-sm shadow-amber-500/15 transition cursor-pointer"
+          className="relative h-8 px-2.5 sm:px-3 rounded-lg text-xs font-semibold flex items-center gap-1 sm:gap-1.5 bg-gradient-to-r from-amber-500/25 via-orange-500/25 to-rose-500/25 border border-amber-400/50 text-amber-200 hover:from-amber-500/35 hover:to-rose-500/35 shadow-sm shadow-amber-500/15 transition cursor-pointer"
         >
           <Zap className="w-3.5 h-3.5 text-amber-300" />
-          <span>化学闯关</span>
+          <span>闯关</span>
+          <span className="hidden sm:inline -ml-1">题库</span>
           {wrongCount > 0 && (
             <span
               title={`错题本剩余 ${wrongCount} 题未清零`}
