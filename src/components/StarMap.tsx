@@ -153,12 +153,16 @@ export const StarMap: React.FC<StarMapProps> = ({
     }
   }, [fitCanvas]);
 
-  // Auto-pan & zoom when a node is selected / requested to focus
+  // Auto-pan & zoom ONLY once per new focusRequest.nonce (never snap back when expanding/collapsing other branches)
+  const lastHandledNonceRef = useRef<number>(-1);
   useEffect(() => {
     if (!focusRequest) return;
+    if (lastHandledNonceRef.current === focusRequest.nonce) return;
     const node = layout.nodeById[focusRequest.nodeId];
     const el = containerRef.current;
     if (!node || !el) return;
+
+    lastHandledNonceRef.current = focusRequest.nonce;
 
     const rect = el.getBoundingClientRect();
     const effectiveDrawer = rect.width > 768 ? DRAWER_WIDTH : 0;
