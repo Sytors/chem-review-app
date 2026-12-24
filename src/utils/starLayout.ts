@@ -228,7 +228,8 @@ function resolveLabelCollisions(nodes: GraphNode[], iterations = 28, minGap = 6)
 export function buildStarLayout(
   expandedParts: Set<string>,
   expandedChapters: Set<string>,
-  visibleLeafIds?: Set<string>
+  visibleLeafIds?: Set<string>,
+  showLearningPath = false
 ): StarGraphLayout {
   const nodes: GraphNode[] = [];
   const edges: GraphEdge[] = [];
@@ -404,7 +405,10 @@ export function buildStarLayout(
         const lQuadrant = getQuadrant(leafAngleRad);
         const lLines = formatLabelLines(leaf.title, lQuadrant, 'leaf');
         const lFontSize = 11.5;
-        const lMaxW = Math.max(...lLines.map((l) => measureLineWidth(l, lFontSize)));
+        const prefixW = showLearningPath ? 17 : 0;
+        const lMaxW = Math.max(
+          ...lLines.map((l, idx) => measureLineWidth(l, lFontSize) + (idx === 0 ? prefixW : 0))
+        );
         const lLabelW = lMaxW + 16;
         const lLabelH = lLines.length * 15 + 8;
 

@@ -7,39 +7,73 @@ export interface ClozeSegment {
 }
 
 /**
- * Step 1: Split raw text by {{...}} cloze markers first so math inside
- * cloze blanks (e.g. {{$n + 0.7l$}}) never collides with outer parsing.
+ * Step 1: Brace-depth-aware scanner for {{...}} cloze markers.
+ * Safely handles nested LaTeX braces ending with "}}" inside cloze blanks
+ * (e.g. {{$E_{\text{右}}^\ominus > E_{\text{左}}^\ominus$}}).
  */
 export function splitClozeSegments(
   input: string,
   startIndex = 0
 ): { segments: ClozeSegment[]; nextIndex: number } {
   const segments: ClozeSegment[] = [];
-  const regex = /\{\{([\s\S]*?)\}\}/g;
-  let lastIndex = 0;
   let clozeCounter = startIndex;
-  let match: RegExpExecArray | null;
+  let cursor = 0;
+  const len = input.length;
 
-  while ((match = regex.exec(input)) !== null) {
-    if (match.index > lastIndex) {
-      segments.push({
-        type: 'text',
-        content: input.slice(lastIndex, match.index),
-      });
+  while (cursor < len) {
+    const openIdx = input.indexOf('{{', cursor);
+    if (openIdx === -1) {
+      if (cursor < len) {
+        segments.push({ type: 'text', content: input.slice(cursor) });
+      }
+      break;
     }
+
+    if (openIdx > cursor) {
+      segments.push({ type: 'text', content: input.slice(cursor, openIdx) });
+    }
+
+    let i = openIdx + 2;
+    let innerDepth = 0;
+    let closeIdx = -1;
+
+    while (i < len) {
+      const ch = input[i];
+      // Skip escaped LaTeX braces \{ and \}
+      if (ch === '\\' && i + 1 < len && (input[i + 1] === '{' || input[i + 1] === '}')) {
+        i += 2;
+        continue;
+      }
+      if (ch === '{') {
+        innerDepth++;
+        i++;
+      } else if (ch === '}') {
+        if (innerDepth > 0) {
+          innerDepth--;
+          i++;
+        } else if (i + 1 < len && input[i + 1] === '}') {
+          closeIdx = i;
+          break;
+        } else {
+          i++;
+        }
+      } else {
+        i++;
+      }
+    }
+
+    if (closeIdx === -1) {
+      // Unclosed {{ fallback: treat remainder as plain text
+      segments.push({ type: 'text', content: input.slice(openIdx) });
+      break;
+    }
+
     segments.push({
       type: 'cloze',
-      content: match[1],
+      content: input.slice(openIdx + 2, closeIdx),
       clozeIndex: clozeCounter++,
     });
-    lastIndex = match.index + match[0].length;
-  }
-
-  if (lastIndex < input.length) {
-    segments.push({
-      type: 'text',
-      content: input.slice(lastIndex),
-    });
+    cursor = closeIdx + 2;
   }
 
   return { segments, nextIndex: clozeCounter };
@@ -71,7 +105,6 @@ function renderInlineMarkdown(plain: string): string {
  */
 export function renderMathToHtml(text: string): string {
   if (!text) return '';
-  // Match $$...$$ (display) or $...$ (inline, non-greedy, not starting/ending with space-only)
   const mathRegex = /\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g;
   let result = '';
   let lastIndex = 0;
@@ -104,9 +137,8 @@ export function renderMathToHtml(text: string): string {
 }
 
 /**
- * Count total {{...}} cloze blanks across a text string.
+ * Count total {{...}} cloze blanks across a text string using the same brace-aware parser.
  */
 export function countClozeBlanks(text: string): number {
-  const matches = text.match(/\{\{[\s\S]*?\}\}/g);
-  return matches ? matches.length : 0;
+  return splitClozeSegments(text, 0).nextIndex;
 }

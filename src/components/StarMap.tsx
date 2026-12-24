@@ -112,7 +112,7 @@ export const StarMap: React.FC<StarMapProps> = ({
       const el = containerRef.current;
       if (!el || layout.nodes.length === 0) return;
       const rect = el.getBoundingClientRect();
-      const availW = drawerOpen && rect.width > 768 ? rect.width - DRAWER_WIDTH : rect.width;
+      const availW = drawerOpen && rect.width >= 640 ? rect.width - DRAWER_WIDTH : rect.width;
       const availH = rect.height;
 
       let minX = Infinity;
@@ -165,7 +165,7 @@ export const StarMap: React.FC<StarMapProps> = ({
     lastHandledNonceRef.current = focusRequest.nonce;
 
     const rect = el.getBoundingClientRect();
-    const effectiveDrawer = rect.width > 768 ? DRAWER_WIDTH : 0;
+    const effectiveDrawer = rect.width >= 640 ? DRAWER_WIDTH : 0;
     const targetX = (rect.width - effectiveDrawer) / 2;
     const targetY = rect.height / 2;
     const targetScale = Math.max(viewportRef.current.scale, 0.95);
@@ -320,7 +320,7 @@ export const StarMap: React.FC<StarMapProps> = ({
     const el = containerRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
-    const cx = (drawerOpen && rect.width > 768 ? rect.width - DRAWER_WIDTH : rect.width) / 2;
+    const cx = (drawerOpen && rect.width >= 640 ? rect.width - DRAWER_WIDTH : rect.width) / 2;
     const cy = rect.height / 2;
     setViewport((prev) => {
       const nextScale = Math.min(2.4, Math.max(0.32, prev.scale * factor));
@@ -331,6 +331,16 @@ export const StarMap: React.FC<StarMapProps> = ({
         ty: cy - (cy - prev.ty) * ratio,
       };
     });
+  };
+
+  const resetView = () => {
+    const el = containerRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const availW = drawerOpen && rect.width >= 640 ? rect.width - DRAWER_WIDTH : rect.width;
+    const availH = rect.height;
+    const defaultScale = rect.width < 640 ? 0.48 : 0.78;
+    animateTo({ tx: availW / 2, ty: availH / 2, scale: defaultScale }, 350);
   };
 
   // Resolve active cross-links (falls back to parent chapter or part if endpoint is collapsed)
@@ -731,7 +741,11 @@ export const StarMap: React.FC<StarMapProps> = ({
       </svg>
 
       {/* Bottom-left Floating Zoom & Legend Controls */}
-      <div className="fixed bottom-4 left-4 z-20 flex flex-col gap-2">
+      <div
+        onPointerDown={(e) => e.stopPropagation()}
+        onWheel={(e) => e.stopPropagation()}
+        className="fixed bottom-4 left-4 z-20 flex flex-col gap-2"
+      >
         <div className="flex items-center gap-1 p-1 rounded-xl bg-[#091226]/90 backdrop-blur-md border border-slate-700/70 shadow-xl">
           <button
             type="button"
@@ -759,8 +773,8 @@ export const StarMap: React.FC<StarMapProps> = ({
           </button>
           <button
             type="button"
-            onClick={() => fitCanvas(true)}
-            title="重置视角"
+            onClick={resetView}
+            title="回到中心"
             className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-300 hover:bg-slate-800 hover:text-white cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />

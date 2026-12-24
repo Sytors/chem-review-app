@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   BookOpen,
@@ -57,10 +57,12 @@ export const ReviewDrawer: React.FC<ReviewDrawerProps> = ({
 }) => {
   const [clozeMode, setClozeMode] = useState(false);
   const [revealed, setRevealed] = useState<Set<number>>(new Set());
+  const bodyRef = useRef<HTMLDivElement>(null);
 
-  // Reset revealed cloze blanks when switching nodes
+  // Reset revealed cloze blanks and scroll position when switching nodes
   useEffect(() => {
     setRevealed(new Set());
+    bodyRef.current?.scrollTo({ top: 0 });
   }, [node?.id]);
 
   // Compute total cloze count in current node
@@ -252,7 +254,7 @@ export const ReviewDrawer: React.FC<ReviewDrawerProps> = ({
       </div>
 
       {/* Scrollable Body */}
-      <div className="flex-1 overflow-y-auto px-4 py-3.5 space-y-4">
+      <div ref={bodyRef} className="flex-1 overflow-y-auto px-4 py-3.5 space-y-4">
         {/* 1. 📌 核心速记 + Optional Comparison Table */}
         <section className="rounded-xl bg-slate-900/60 border border-slate-800/90 p-3.5">
           <h3 className="text-xs font-bold uppercase tracking-wider text-cyan-300 flex items-center gap-1.5 mb-2">

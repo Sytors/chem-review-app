@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { ALL_NODES, NODE_MAP, PARTS } from './data';
 import { QuizModal } from './components/QuizModal';
 import { ReviewDrawer } from './components/ReviewDrawer';
@@ -61,9 +61,20 @@ export const App: React.FC = () => {
   }, [onlyUnmastered, masteryMap]);
 
   const layout = useMemo(
-    () => buildStarLayout(expandedParts, expandedChapters, visibleLeafIds),
-    [expandedParts, expandedChapters, visibleLeafIds]
+    () => buildStarLayout(expandedParts, expandedChapters, visibleLeafIds, showLearningPath),
+    [expandedParts, expandedChapters, visibleLeafIds, showLearningPath]
   );
+
+  // Global Escape key: closes QuizModal first, otherwise closes ReviewDrawer
+  useEffect(() => {
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      if (quizModalOpen) setQuizModalOpen(false);
+      else if (selectedNodeId) setSelectedNodeId(null);
+    };
+    window.addEventListener('keydown', handleEsc);
+    return () => window.removeEventListener('keydown', handleEsc);
+  }, [quizModalOpen, selectedNodeId]);
 
   const allExpanded =
     expandedParts.size === ALL_PART_IDS.length &&

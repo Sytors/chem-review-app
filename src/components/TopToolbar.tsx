@@ -76,6 +76,7 @@ export const TopToolbar: React.FC<TopToolbarProps> = ({
   const [searchFocused, setSearchFocused] = useState(false);
   const [progressMenuOpen, setProgressMenuOpen] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
 
   const stats = useMemo(() => {
     let mastered = 0;
@@ -171,6 +172,7 @@ export const TopToolbar: React.FC<TopToolbarProps> = ({
         <div className="relative flex items-center">
           <Search className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-400 absolute left-2.5 sm:left-3 pointer-events-none" />
           <input
+            ref={searchInputRef}
             type="text"
             value={query}
             onFocus={() => setSearchFocused(true)}
@@ -206,12 +208,13 @@ export const TopToolbar: React.FC<TopToolbarProps> = ({
                   <button
                     key={node.id}
                     type="button"
-                    onMouseDown={(e) => {
-                      e.preventDefault();
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => {
                       onSelectNode(node.id);
                       setSearchFocused(false);
+                      searchInputRef.current?.blur();
                     }}
-                    className="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-800/90 flex items-start justify-between gap-2 transition"
+                    className="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-800/90 flex items-start justify-between gap-2 transition cursor-pointer"
                   >
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
@@ -283,7 +286,7 @@ export const TopToolbar: React.FC<TopToolbarProps> = ({
           type="button"
           onClick={onToggleLearningPath}
           title="开启学习路径：显示 ①~④ 阶复习顺序"
-          className={`hidden sm:flex h-8 px-2.5 rounded-lg text-xs font-medium items-center gap-1.5 border transition cursor-pointer ${
+          className={`flex h-8 px-2 sm:px-2.5 rounded-lg text-xs font-medium items-center gap-1.5 border transition cursor-pointer ${
             showLearningPath
               ? 'bg-cyan-500/20 border-cyan-400/60 text-cyan-200 shadow-sm shadow-cyan-500/20'
               : 'bg-slate-900/80 border-slate-700/70 text-slate-300 hover:bg-slate-800 hover:text-slate-100'
@@ -324,7 +327,13 @@ export const TopToolbar: React.FC<TopToolbarProps> = ({
                 className="fixed inset-0 z-40"
                 onClick={() => setProgressMenuOpen(false)}
               />
-              <div className="absolute right-0 top-10 w-44 rounded-xl bg-[#0b1326] border border-slate-700/80 shadow-2xl shadow-black/60 p-1.5 z-50">
+              <div className="absolute right-0 top-10 w-48 rounded-xl bg-[#0b1326] border border-slate-700/80 shadow-2xl shadow-black/60 p-1.5 z-50">
+                <div className="px-2.5 py-1.5 mb-1 rounded-lg bg-slate-900/90 border border-slate-800 text-[11px] flex items-center justify-between">
+                  <span className="text-slate-400">复习进度</span>
+                  <span className="font-semibold text-amber-300 tabular-nums">
+                    {stats.mastered}/{stats.total} ({stats.pct}%)
+                  </span>
+                </div>
                 <button
                   type="button"
                   onClick={() => {

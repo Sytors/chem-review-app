@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   Award,
@@ -102,6 +102,15 @@ export const QuizModal: React.FC<QuizModalProps> = ({
     }
     return Object.entries(map).sort((a, b) => b[1] - a[1]);
   }, [sessionWrongQuestions]);
+
+  // If modal reopens (false -> true) after finishing a previous session, return cleanly to lobby
+  const prevOpenRef = useRef(open);
+  useEffect(() => {
+    if (open && !prevOpenRef.current && stage === 'summary') {
+      setStage('lobby');
+    }
+    prevOpenRef.current = open;
+  }, [open, stage]);
 
   if (!open) return null;
 
@@ -548,7 +557,7 @@ export const QuizModal: React.FC<QuizModalProps> = ({
                       className="rounded-lg bg-slate-900/80 border border-slate-800 p-2.5 flex items-center justify-between gap-2"
                     >
                       <div className="min-w-0">
-                        <div className="text-xs text-slate-200 truncate">
+                        <div className="text-xs text-slate-200 line-clamp-2 leading-snug">
                           <RichMathText text={q.question} />
                         </div>
                         <div className="text-[11px] text-rose-300/90 mt-0.5">
