@@ -95,6 +95,14 @@ export const QuizModal: React.FC<QuizModalProps> = ({
     return QUIZ_BANK.filter((q) => wrongSet.has(q.id));
   }, [wrongIds]);
 
+  const weakBranchSummary = useMemo(() => {
+    const map: Record<string, number> = {};
+    for (const q of sessionWrongQuestions) {
+      map[q.branch] = (map[q.branch] ?? 0) + 1;
+    }
+    return Object.entries(map).sort((a, b) => b[1] - a[1]);
+  }, [sessionWrongQuestions]);
+
   if (!open) return null;
 
   const startSession = (targetMode: QuizMode, branchOverride?: string) => {
@@ -161,14 +169,6 @@ export const QuizModal: React.FC<QuizModalProps> = ({
     onClose();
     onSelectNode(nodeId);
   };
-
-  const weakBranchSummary = useMemo(() => {
-    const map: Record<string, number> = {};
-    for (const q of sessionWrongQuestions) {
-      map[q.branch] = (map[q.branch] ?? 0) + 1;
-    }
-    return Object.entries(map).sort((a, b) => b[1] - a[1]);
-  }, [sessionWrongQuestions]);
 
   const accuracyPct =
     sessionQuestions.length > 0
